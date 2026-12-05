@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:sd_widget/src/core/sd_registry.dart';
+import 'package:sd_widget/src/core/sd_template.dart';
 import 'package:sd_widget/src/ui/sd_data_builder.dart';
 import 'package:sd_widget/src/ui/widgets/decoder.dart';
 import 'package:sd_widget/src/ui/widgets/parser.dart';
@@ -76,5 +77,38 @@ class SDWrap implements BaseJsonWidget {
       },
       children: data.builds(context),
     );
+  }
+}
+
+/// Repete `item` para cada elemento da lista em `source` (caminho nos dados).
+/// Cada item recebe `item` e `index` em item_data (`$item.campo`, `$index`).
+class SDRepeat implements BaseJsonWidget {
+  final Map args;
+  final JsonViewRegistry registry;
+
+  SDRepeat(this.args, this.registry);
+
+  @override
+  Widget build(BuildContext context) {
+    final parent = itemDataOf(args);
+    final (_, list) = SDScope(registry.dataScopeRoot, parent).lookup('${args['source'] ?? '.'}');
+    final template = args['item'];
+    if (list is! List || template is! Map<String, dynamic>) return const SizedBox.shrink();
+
+    final children = <Widget>[];
+    for (var i = 0; i < list.length; i++) {
+      final data = JsonViewDataBuilder(registry)..fromMap(template, itemData: {...parent, 'item': list[i], 'index': i});
+      children.add(data.build(context));
+    }
+    final spacing = parseDouble(args['spacing'], 0.0)!;
+    final cross = switch (args['crossAxisAlignment']) {
+      'center' => CrossAxisAlignment.center,
+      'end' => CrossAxisAlignment.end,
+      'stretch' => CrossAxisAlignment.stretch,
+      _ => CrossAxisAlignment.start,
+    };
+    return args['direction'] == 'horizontal'
+        ? Row(mainAxisSize: MainAxisSize.min, spacing: spacing, crossAxisAlignment: cross, children: children)
+        : Column(mainAxisSize: MainAxisSize.min, spacing: spacing, crossAxisAlignment: cross, children: children);
   }
 }

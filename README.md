@@ -283,6 +283,22 @@ Também do contrato v1:
 - `container`: `clip`. `decoration`: `shape: circle`, `radius` por canto `[te, td, bd, be]`.
 - **Mudança:** `decoration` só desenha borda quando há `borderColor` ou `width` (antes era sempre preta de 1 px).
 
+## 🧩 Dados nas telas
+
+Textos e URLs de imagem podem ter campos: `Olá, $user.name`, `${preco}/mês` (`$$` é um `$`;
+`${0.nome}` para caminho que começa com número). O nó `repeat` monta um item por elemento de
+uma lista dos dados, e dentro dele valem `$item.campo` e `$index`. O app passa os dados
+(objeto ou lista):
+
+```dart
+SDWidget.fromJson(json, viewRegistry: registry, dataRoot: {'user': {'name': 'Ana'}, 'pedidos': [...]});
+SDLayoutView(repository: layouts, layoutKey: 'pedidos', registry: registry, data: dados);
+```
+
+No `SDLayoutView`, trocar `data` só redesenha: o layout em cache não é reprocessado.
+Telas exportadas pelo kanvas trazem dados de exemplo em `meta.sample`. `fillTemplate`,
+`SDScope` e `lookupPath` são públicos.
+
 ## 🎨 Tema e modos (claro/escuro)
 
 Telas exportadas pelo kanvas podem trazer `theme` na raiz e cores como `{"token": "cor/primaria"}`.

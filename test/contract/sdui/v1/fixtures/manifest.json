@@ -167,6 +167,21 @@
         "tap",
         "text"
       ]
+    },
+    {
+      "file": "23-dados-e-campos.json",
+      "requires": [],
+      "status": "current",
+      "title": "Dados: $campo em textos, imagem por campo e lista repetida de meta.sample (gerada por export_demo)",
+      "types": [
+        "column",
+        "container",
+        "image",
+        "repeat",
+        "row",
+        "sized_box",
+        "text"
+      ]
     }
   ],
   "version": 1

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:sd_widget/src/core/sd_registry.dart';
+import 'package:sd_widget/src/core/sd_template.dart';
 import 'package:sd_widget/src/ui/sd_data_builder.dart';
 import 'package:sd_widget/src/ui/widgets/decoder.dart';
 import 'package:sd_widget/src/ui/widgets/parser.dart';
@@ -7,8 +9,9 @@ import 'package:sd_widget/src/ui/widgets/sd_common.dart';
 
 class SDText implements BaseJsonWidget {
   final Map args;
+  final JsonViewRegistry? registry;
 
-  SDText(this.args);
+  SDText(this.args, [this.registry]);
 
   @override
   Widget build(BuildContext context) {
@@ -16,8 +19,11 @@ class SDText implements BaseJsonWidget {
     final itemData = args['item_data'];
     String text = args['text'];
 
-    if (text.startsWith('\$') && itemData is Map) {
-      text = itemData[text] ?? "";
+    if (itemData is Map && itemData.containsKey(text)) {
+      // Formato antigo de list_builder: o texto inteiro é a chave ("$title").
+      text = '${itemData[text] ?? ''}';
+    } else if (text.contains('\$')) {
+      text = fillTemplate(text, SDScope(registry?.dataScopeRoot, itemData is Map ? itemData : null));
     }
 
     final base = decodeTextStyle(textTheme, args['style']) ?? const TextStyle();

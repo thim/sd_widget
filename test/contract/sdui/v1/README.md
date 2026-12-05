@@ -78,6 +78,10 @@ desatualizada.
 | Cor vinculada a variável (token) | `{"token": "cor/primaria"}` no lugar do hex; a raiz ganha `theme` com o valor de cada token usado em cada modo (`default` = modo ativo no kanvas). O app escolhe o modo (`themeMode` no sd_widget) |
 | Número, tipografia e texto vinculados | exportados já resolvidos no modo ativo (não mudam por modo no app) |
 | Variante de componente | instância exporta o conteúdo da variante escolhida |
+| Texto com campos (`Olá, $user.name`) | `text` com o template; o app resolve com os dados da tela (`$$` = `$`; `${0.nome}` para começo numérico) |
+| Imagem com origem por campo | `image.url` com o template (`$user.avatar`), sem `asset_base` |
+| Frame que repete (*Repetir para cada item de*) | `repeat` no lugar do 1º filho (modelo = `item`), com `source`, `direction`, `spacing` e `crossAxisAlignment`; dentro do item valem `$item.campo` e `$index` |
+| Dados de exemplo da tela | `meta.sample` (o app passa os dados reais no mesmo formato) |
 | Instância de componente | v1: conteúdo copiado no lugar; templates com `ref` ficam para depois |
 | Oculto | não exportado |
 
