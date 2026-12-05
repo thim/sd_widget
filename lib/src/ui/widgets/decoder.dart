@@ -105,35 +105,16 @@ EdgeInsetsGeometry? decodeEdgeInsetsGeometry(dynamic value) {
 }
 
 Color? decodeColor(dynamic value) {
-  Color? result;
-
-  if (value != null) {
-    var i = 0;
-
-    if (value?.startsWith('#') == true) {
-      value = value.substring(1);
-    }
-
-    if (value?.length == 3) {
-      value = value.substring(0, 1) +
-          value.substring(0, 1) +
-          value.substring(1, 2) +
-          value.substring(1, 2) +
-          value.substring(2, 3) +
-          value.substring(2, 3);
-    }
-
-    if (value?.length == 6 || value?.length == 8) {
-      i = int.parse(value, radix: 16);
-
-      if (value?.length != 8) {
-        i = 0xff000000 + i;
-      }
-
-      result = Color(i);
-    }
+  // Token sem tema resolvido ({"token": ...}) ou outro tipo: usa o padrão do widget.
+  if (value is! String) return null;
+  var hex = value.startsWith('#') ? value.substring(1) : value;
+  if (hex.length == 3) {
+    hex = hex.split('').map((c) => '$c$c').join();
   }
-  return result;
+  if (hex.length != 6 && hex.length != 8) return null;
+  final v = int.tryParse(hex, radix: 16);
+  if (v == null) return null;
+  return Color(hex.length == 8 ? v : 0xff000000 + v);
 }
 
 BoxDecoration? decodeDecoration(dynamic value) {

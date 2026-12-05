@@ -53,5 +53,6 @@ void _registerWidgets(Map<String, RegistryBuilder> builders, JsonViewRegistry re
     'opacity': (Map args) => SDOpacity(args, registry),
     'rotate': (Map args) => SDRotate(args, registry),
     'tap': (Map args) => SDTap(args, registry),
+    'wrap': (Map args) => SDWrap(args, registry),
   });
 }

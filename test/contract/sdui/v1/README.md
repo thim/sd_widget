@@ -61,7 +61,10 @@ desatualizada.
 |---|---|
 | Frame com auto-layout coluna/linha | `container` (tamanho, fundo, raio, borda, padding, `clip`) + `column`/`row` com `spacing`, alinhamentos e `mainAxisSize` (*Abraçar* → `min`) |
 | Frame raiz | `container` com `"infinity"` nos dois eixos (ocupa a tela); `RootSize::Fixed` mantém o tamanho do kanvas |
-| Frame sem auto-layout | `container` + `stack`, filhos em `positioned` (não se adapta a telas de outros tamanhos) |
+| Frame com grid (N colunas) | `column` de `row`s com uma célula `expanded` por item (última linha completada com células vazias); *Preencher* ocupa a célula, fixo fica no início |
+| Frame com *quebrar linha* | `wrap` (`spacing`, `runSpacing` = espaço entre linhas, alinhamentos) |
+| Filho com posição absoluta (em auto-layout) | o fluxo vai num `sized_box` dentro de um `stack`, e o filho num `positioned` por cima (posição sem o padding) |
+| Frame sem auto-layout | `container` + `stack`, filhos em `positioned`; as **restrições** de cada filho viram os lados: início = `left`/`top`, fim = `right`/`bottom`, esticar = os dois lados, centro = área inteira + `container` centralizado (com `margin` se estiver fora do centro); escala vira esticar com aviso |
 | Grupo | achatado: os filhos entram direto no `stack` do frame; dentro de auto-layout vira um `stack` do tamanho dos filhos |
 | Filho *Preencher* no eixo principal | `expanded` |
 | Filho *Preencher* no eixo cruzado | `crossAxisAlignment: stretch` no pai, ou `sized_box` com `"infinity"` |
@@ -70,7 +73,11 @@ desatualizada.
 | Imagem | `image` com a URL pública do asset |
 | Path | `svg` com o SVG em texto (preenchimento e borda) |
 | Opacidade < 1 / rotação ≠ 0 | `opacity` / `rotate` em volta do nó |
-| Item com ação (painel *Exportar*) | ainda não: entra junto com o painel no editor |
+| Interação de protótipo | `tap` em volta do nó: *Ir para tela* → `push_named` com a rota da tela (`/` + nome sem acentos, também em `meta.route`), *Voltar* → `pop`, *Abrir URL* → `open_url`, *Evento do app* → `custom` com `event.name` |
+| Tamanho mínimo/máximo | `container` com `minWidth`/`maxWidth`/`minHeight`/`maxHeight` em volta do nó |
+| Cor vinculada a variável (token) | `{"token": "cor/primaria"}` no lugar do hex; a raiz ganha `theme` com o valor de cada token usado em cada modo (`default` = modo ativo no kanvas). O app escolhe o modo (`themeMode` no sd_widget) |
+| Número, tipografia e texto vinculados | exportados já resolvidos no modo ativo (não mudam por modo no app) |
+| Variante de componente | instância exporta o conteúdo da variante escolhida |
 | Instância de componente | v1: conteúdo copiado no lugar; templates com `ref` ficam para depois |
 | Oculto | não exportado |
 

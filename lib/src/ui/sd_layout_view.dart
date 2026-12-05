@@ -24,6 +24,9 @@ class SDLayoutView extends StatefulWidget {
   /// Avisa cada layout aplicado (útil para métricas: origem e idade do cache).
   final ValueChanged<SDLayoutSnapshot>? onLayout;
 
+  /// Modo do tema da tela (ex.: "escuro"). Trocar reprocessa o layout em cache.
+  final String? themeMode;
+
   const SDLayoutView({
     super.key,
     required this.repository,
@@ -32,6 +35,7 @@ class SDLayoutView extends StatefulWidget {
     this.placeholder,
     this.errorBuilder,
     this.onLayout,
+    this.themeMode,
   });
 
   @override
@@ -62,7 +66,7 @@ class _SDLayoutViewState extends State<SDLayoutView> {
       final first = widget.repository.peek(widget.layoutKey);
       if (first != null) _apply(first, notify: false);
       _listen();
-    } else if (old.registry != widget.registry && _json != null) {
+    } else if ((old.registry != widget.registry || old.themeMode != widget.themeMode) && _json != null) {
       _builder = _parse(_json!);
     }
   }
@@ -93,7 +97,9 @@ class _SDLayoutViewState extends State<SDLayoutView> {
     }
   }
 
-  JsonViewDataBuilder _parse(String json) => JsonViewDataBuilder(widget.registry)..loadJson(json);
+  JsonViewDataBuilder _parse(String json) => JsonViewDataBuilder(widget.registry)
+    ..themeMode = widget.themeMode
+    ..loadJson(json);
 
   void _retry() {
     setState(() => _error = null);

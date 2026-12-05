@@ -24,6 +24,10 @@ class JsonViewRegistry {
   /// Callback function for handling widget actions
   ActionCallback? actionCallback;
 
+  /// Modo do tema usado ao carregar telas com `theme` (ex.: "escuro").
+  /// `null` = o padrão de cada tela.
+  String? themeMode;
+
   /// Gets the current list data builder
   ListBuilder get listDataBuilder => _dataBuilder;
 
