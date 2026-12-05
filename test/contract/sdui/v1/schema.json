@@ -30,6 +30,7 @@
         "frame": { "type": "string", "description": "Id do frame exportado." },
         "name": { "type": "string" },
         "route": { "type": "string", "pattern": "^/", "description": "Rota da tela (push_named de outras telas aponta para ela)." },
+        "sample": { "description": "Dados de exemplo (objeto ou lista) usados no kanvas. O app passa os dados reais no mesmo formato." },
         "exportedAt": { "type": "string", "format": "date-time" },
         "warnings": { "type": "array", "items": { "type": "string" } }
       },
@@ -65,7 +66,7 @@
           "enum": [
             "text", "button", "svg", "padding", "column", "row", "scroll", "listview",
             "sized_box", "container", "expanded", "tile", "list_tile", "list_builder",
-            "stack", "positioned", "image", "opacity", "rotate", "tap", "wrap"
+            "stack", "positioned", "image", "opacity", "rotate", "tap", "wrap", "repeat"
           ]
         },
         "data": { "type": "object" }
@@ -91,7 +92,8 @@
         { "if": { "properties": { "type": { "const": "opacity" } } }, "then": { "properties": { "data": { "$ref": "#/$defs/opacity" } } } },
         { "if": { "properties": { "type": { "const": "rotate" } } }, "then": { "properties": { "data": { "$ref": "#/$defs/rotate" } } } },
         { "if": { "properties": { "type": { "const": "tap" } } }, "then": { "properties": { "data": { "$ref": "#/$defs/tap" } } } },
-        { "if": { "properties": { "type": { "const": "wrap" } } }, "then": { "properties": { "data": { "$ref": "#/$defs/wrap" } } } }
+        { "if": { "properties": { "type": { "const": "wrap" } } }, "then": { "properties": { "data": { "$ref": "#/$defs/wrap" } } } },
+        { "if": { "properties": { "type": { "const": "repeat" } } }, "then": { "properties": { "data": { "$ref": "#/$defs/repeat" } } } }
       ]
     },
 
@@ -178,7 +180,7 @@
       "type": "object",
       "required": ["text"],
       "properties": {
-        "text": { "type": "string", "description": "Começando com $, é lido de item_data (listas)." },
+        "text": { "type": "string", "description": "Pode ter campos dos dados: $caminho ou ${caminho} (ex.: \"Olá, $user.name\"); $$ é um $ literal. Caminho que começa com número só com chaves: ${0.nome}. Inteiro igual a $chave de item_data mantém o comportamento antigo." },
         "style": { "enum": ["headlineLarge", "headlineMedium", "headlineSmall", "titleLarge", "titleMedium", "titleSmall", "bodyLarge", "bodyMedium", "bodySmall", "labelLarge", "labelMedium", "labelSmall"] },
         "color": { "$ref": "#/$defs/color" },
         "fontSize": { "type": "number", "exclusiveMinimum": 0 },
@@ -208,7 +210,7 @@
       "description": "img: SVG em texto ou data:image/svg+xml;base64,…; url: SVG remoto.",
       "properties": {
         "img": { "type": "string" },
-        "url": { "type": "string", "format": "uri" },
+        "url": { "type": "string", "minLength": 1, "description": "URL, ou campo dos dados ($user.foto)." },
         "item_data": { "$ref": "#/$defs/item_data" }
       },
       "anyOf": [{ "required": ["img"] }, { "required": ["url"] }],
@@ -354,6 +356,20 @@
       "additionalProperties": false
     },
 
+    "repeat": {
+      "description": "Repete `item` para cada elemento da lista em `source` (caminho nos dados; '.' = os próprios dados). Dentro do item, $item.campo é o elemento e $index a posição.",
+      "type": "object",
+      "required": ["source", "item"],
+      "properties": {
+        "source": { "type": "string" },
+        "item": { "$ref": "#/$defs/node" },
+        "direction": { "enum": ["vertical", "horizontal"] },
+        "spacing": { "type": "number", "minimum": 0 },
+        "crossAxisAlignment": { "enum": ["start", "center", "end", "stretch"] },
+        "item_data": { "$ref": "#/$defs/item_data" }
+      },
+      "additionalProperties": false
+    },
     "wrap": {
       "description": "Filhos em linha (ou coluna) que quebram quando não cabem: auto-layout com 'quebrar linha'.",
       "type": "object",

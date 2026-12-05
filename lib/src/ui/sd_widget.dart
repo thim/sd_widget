@@ -37,8 +37,9 @@ class SDWidget extends StatelessWidget {
     required JsonViewRegistry viewRegistry,
     JsonMap data = const {},
     String? themeMode,
+    Object? dataRoot,
     super.key,
-  }) : _viewData = _createViewDataFromJson(fromJson, viewRegistry, data, themeMode);
+  }) : _viewData = _createViewDataFromJson(fromJson, viewRegistry, data, themeMode, dataRoot);
 
   /// Creates a widget from a list of maps.
   ///
@@ -87,8 +88,10 @@ class SDWidget extends StatelessWidget {
     JsonViewRegistry viewRegistry,
     JsonMap data, [
     String? themeMode,
+    Object? dataRoot,
   ]) {
     viewRegistry.addData(data);
+    if (dataRoot != null) viewRegistry.dataRoot = dataRoot;
     final viewData = JsonViewDataBuilder(viewRegistry);
     viewData
       ..themeMode = themeMode
