@@ -1,0 +1,136 @@
+{
+  "data": {
+    "child": {
+      "data": {
+        "children": [
+          {
+            "data": {
+              "child": {
+                "data": {
+                  "action": {
+                    "type": "pop"
+                  },
+                  "child": {
+                    "data": {
+                      "child": {
+                        "data": {
+                          "color": "#8A3FFC",
+                          "fontFamily": "Inter",
+                          "fontSize": 16,
+                          "fontWeight": 500,
+                          "height": 1.2,
+                          "text": "← Voltar",
+                          "textAlign": "left"
+                        },
+                        "type": "text"
+                      },
+                      "height": 20,
+                      "width": 80
+                    },
+                    "type": "sized_box"
+                  }
+                },
+                "type": "tap"
+              },
+              "height": 20,
+              "left": 16,
+              "top": 16,
+              "width": 80
+            },
+            "type": "positioned"
+          },
+          {
+            "data": {
+              "child": {
+                "data": {
+                  "alignment": "center",
+                  "child": {
+                    "data": {
+                      "decoration": {
+                        "color": "#E8DAFF",
+                        "radius": 16
+                      },
+                      "height": 200,
+                      "width": 200
+                    },
+                    "type": "container"
+                  }
+                },
+                "type": "container"
+              },
+              "height": 200,
+              "left": 0,
+              "right": 0,
+              "top": 120
+            },
+            "type": "positioned"
+          },
+          {
+            "data": {
+              "bottom": 16,
+              "child": {
+                "data": {
+                  "action": {
+                    "event": {
+                      "name": "comprar"
+                    },
+                    "type": "custom"
+                  },
+                  "child": {
+                    "data": {
+                      "decoration": {
+                        "color": {
+                          "token": "cor/primaria"
+                        },
+                        "radius": 8
+                      },
+                      "height": 48
+                    },
+                    "type": "container"
+                  }
+                },
+                "type": "tap"
+              },
+              "height": 48,
+              "left": 16,
+              "right": 16
+            },
+            "type": "positioned"
+          }
+        ],
+        "clip": false
+      },
+      "type": "stack"
+    },
+    "clip": true,
+    "decoration": {
+      "color": {
+        "token": "cor/fundo"
+      }
+    },
+    "height": "infinity",
+    "width": "infinity"
+  },
+  "meta": {
+    "file": "demo",
+    "frame": "0c0c0c0c-0c0c-4c0c-8c0c-0c0c0c0c0c0c",
+    "name": "Detalhe",
+    "route": "/detalhe",
+    "source": "kanvas"
+  },
+  "sdui": 1,
+  "theme": {
+    "default": "claro",
+    "modes": {
+      "claro": {
+        "cor/fundo": "#FFFFFF",
+        "cor/primaria": "#8A3FFC"
+      },
+      "escuro": {
+        "cor/fundo": "#161616",
+        "cor/primaria": "#BE95FF"
+      }
+    }
+  },
+  "type": "container"
+}

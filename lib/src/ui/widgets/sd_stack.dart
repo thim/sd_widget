@@ -47,3 +47,34 @@ class SDPositioned implements BaseJsonWidget {
     );
   }
 }
+
+/// Filhos que quebram linha (auto-layout com "quebrar linha" no kanvas).
+class SDWrap implements BaseJsonWidget {
+  final Map args;
+  final JsonViewDataBuilder data;
+
+  SDWrap(this.args, JsonViewRegistry registry) : data = childrenOf(args, registry);
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      direction: args['direction'] == 'vertical' ? Axis.vertical : Axis.horizontal,
+      spacing: parseDouble(args['spacing'], 0.0)!,
+      runSpacing: parseDouble(args['runSpacing'], 0.0)!,
+      alignment: switch (args['alignment']) {
+        'center' => WrapAlignment.center,
+        'end' => WrapAlignment.end,
+        'spaceBetween' => WrapAlignment.spaceBetween,
+        'spaceAround' => WrapAlignment.spaceAround,
+        'spaceEvenly' => WrapAlignment.spaceEvenly,
+        _ => WrapAlignment.start,
+      },
+      crossAxisAlignment: switch (args['crossAxisAlignment']) {
+        'center' => WrapCrossAlignment.center,
+        'end' => WrapCrossAlignment.end,
+        _ => WrapCrossAlignment.start,
+      },
+      children: data.builds(context),
+    );
+  }
+}

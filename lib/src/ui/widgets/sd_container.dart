@@ -20,7 +20,19 @@ class SDContainer implements BaseJsonWidget {
     // Container só recorta com decoration; a cor vira decoração nesse caso.
     if (clip && decoration == null) decoration = BoxDecoration(color: color);
 
+    // Tamanho mínimo/máximo (limites do kanvas).
+    final limits = ["minWidth", "maxWidth", "minHeight", "maxHeight"].map((k) => parseDouble(args[k])).toList();
+    final constraints = limits.any((v) => v != null)
+        ? BoxConstraints(
+            minWidth: limits[0] ?? 0,
+            maxWidth: limits[1] ?? double.infinity,
+            minHeight: limits[2] ?? 0,
+            maxHeight: limits[3] ?? double.infinity,
+          )
+        : null;
+
     return Container(
+      constraints: constraints,
       padding: decodeEdgeInsetsGeometry(args["padding"]),
       margin: decodeEdgeInsetsGeometry(args["margin"]),
       decoration: decoration,

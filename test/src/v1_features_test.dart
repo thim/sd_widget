@@ -25,6 +25,7 @@ BoxDecoration decorationOf(WidgetTester tester) =>
     tester.widget<Container>(find.byType(Container).first).decoration! as BoxDecoration;
 
 void main() {
+  mainPrioridadeAlta();
   group('text', () {
     testWidgets('fonte, tamanho, peso, altura, alinhamento e linhas', (tester) async {
       await pump(
@@ -281,5 +282,107 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     expect(tester.getSize(find.byType(Image)), const Size(80, 60));
+  });
+}
+
+// ------------------------------------------------- recursos da prioridade alta (kanvas)
+
+void mainPrioridadeAlta() {
+  group('tema com modos', () {
+    final doc = {
+      'theme': {
+        'default': 'claro',
+        'modes': {
+          'claro': {'cor/primaria': '#8A3FFC'},
+          'escuro': {'cor/primaria': '#BE95FF'},
+        },
+      },
+      'type': 'text',
+      'data': {
+        'text': 'oi',
+        'color': {'token': 'cor/primaria'},
+      },
+    };
+
+    test('resolveTheme usa o modo pedido, o padrão ou null', () {
+      expect(resolveTheme(doc)['data']['color'], '#8A3FFC');
+      expect(resolveTheme(doc, mode: 'escuro')['data']['color'], '#BE95FF');
+      expect(resolveTheme(doc, mode: 'nao-existe')['data']['color'], '#8A3FFC');
+      final missing = {
+        ...doc,
+        'data': {
+          'text': 'x',
+          'color': {'token': 'cor/ausente'},
+        },
+      };
+      expect(resolveTheme(missing)['data']['color'], isNull);
+      expect(themeModes(doc), ['claro', 'escuro']);
+      expect(resolveTheme({'type': 'text'}), {'type': 'text'}, reason: 'sem tema fica igual');
+    });
+
+    testWidgets('SDWidget.fromJson com themeMode', (tester) async {
+      Future<Color?> colorIn(String? mode) async {
+        await tester.pumpWidget(MaterialApp(
+          home: SDWidget.fromJson(jsonEncode(doc), viewRegistry: defaultWidget(), themeMode: mode),
+        ));
+        return tester.widget<Text>(find.text('oi')).style!.color;
+      }
+
+      expect(await colorIn(null), const Color(0xFF8A3FFC));
+      expect(await colorIn('escuro'), const Color(0xFFBE95FF));
+    });
+
+    testWidgets('token sem tema não quebra a tela', (tester) async {
+      await pump(
+          tester,
+          text('x', {
+            'color': {'token': 'cor/x'}
+          }));
+      expect(find.text('x'), findsOneWidget);
+    });
+  });
+
+  testWidgets('wrap quebra linha com espaçamentos', (tester) async {
+    Map<String, dynamic> box(String t) => {
+          'type': 'sized_box',
+          'data': {'width': 120, 'height': 30, 'child': text(t)},
+        };
+    await pump(tester, {
+      'type': 'sized_box',
+      'data': {
+        'width': 300,
+        'child': {
+          'type': 'wrap',
+          'data': {
+            'spacing': 10,
+            'runSpacing': 6,
+            'crossAxisAlignment': 'center',
+            'children': [box('a'), box('b'), box('c')],
+          },
+        },
+      },
+    });
+    final w = tester.widget<Wrap>(find.byType(Wrap));
+    expect((w.spacing, w.runSpacing, w.crossAxisAlignment), (10.0, 6.0, WrapCrossAlignment.center));
+    final a = tester.getTopLeft(find.text('a'));
+    expect(tester.getTopLeft(find.text('b')).dx - a.dx, 130);
+    expect(tester.getTopLeft(find.text('c')).dy - a.dy, 36, reason: 'terceiro não cabe: nova linha');
+  });
+
+  testWidgets('container com limites de tamanho', (tester) async {
+    await pump(tester, {
+      'type': 'row',
+      'data': {
+        'children': [
+          {
+            'type': 'container',
+            'data': {'minWidth': 160, 'maxHeight': 20, 'child': text('min')},
+          },
+        ],
+      },
+    });
+    final size = tester.getSize(find.ancestor(of: find.text('min'), matching: find.byType(Container)).first);
+    expect(size.width, 160);
+    expect(size.height, lessThanOrEqualTo(20));
   });
 }
