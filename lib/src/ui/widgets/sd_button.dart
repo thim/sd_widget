@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:sd_widget/src/core/sd_action.dart';
+import 'package:sd_widget/src/core/sd_registry.dart';
 import 'package:sd_widget/src/ui/sd_data_builder.dart';
+import 'package:sd_widget/src/ui/widgets/sd_common.dart';
 
 enum ButtonStyle { elevated, filled, outline, text }
 
@@ -9,7 +11,9 @@ class SDButton implements BaseJsonWidget {
 
   final ActionCallback? actionCallback;
 
-  SDButton(this.args, this.actionCallback);
+  final JsonViewRegistry? registry;
+
+  SDButton(this.args, this.actionCallback, [this.registry]);
 
   @override
   Widget build(BuildContext context) {
@@ -23,15 +27,16 @@ class SDButton implements BaseJsonWidget {
       }
     }
 
+    final label = Text(resolveText(args['text'], args, registry));
     switch (style) {
       case ButtonStyle.elevated:
-        return ElevatedButton(onPressed: click, child: Text('${args['text']}'));
+        return ElevatedButton(onPressed: click, child: label);
       case ButtonStyle.filled:
-        return FilledButton(onPressed: click, child: Text('${args['text']}'));
+        return FilledButton(onPressed: click, child: label);
       case ButtonStyle.outline:
-        return OutlinedButton(onPressed: click, child: Text('${args['text']}'));
+        return OutlinedButton(onPressed: click, child: label);
       case ButtonStyle.text:
-        return TextButton(onPressed: click, child: Text('${args['text']}'));
+        return TextButton(onPressed: click, child: label);
     }
   }
 }

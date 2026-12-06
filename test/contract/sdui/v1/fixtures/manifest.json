@@ -176,6 +176,7 @@
       "types": [
         "column",
         "container",
+        "expanded",
         "image",
         "repeat",
         "row",

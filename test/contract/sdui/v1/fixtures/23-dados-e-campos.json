@@ -48,99 +48,107 @@
                   "children": [
                     {
                       "data": {
-                        "crossAxisAlignment": "stretch",
-                        "direction": "vertical",
-                        "item": {
+                        "child": {
                           "data": {
-                            "child": {
+                            "crossAxisAlignment": "stretch",
+                            "direction": "vertical",
+                            "item": {
                               "data": {
-                                "children": [
-                                  {
-                                    "data": {
-                                      "child": {
+                                "child": {
+                                  "data": {
+                                    "children": [
+                                      {
                                         "data": {
-                                          "children": [
-                                            {
-                                              "data": {
-                                                "color": "#000000",
-                                                "fontFamily": "Inter",
-                                                "fontSize": 16,
-                                                "fontWeight": 600,
-                                                "height": 1.2,
-                                                "text": "$item.produto",
-                                                "textAlign": "left"
-                                              },
-                                              "type": "text"
+                                          "child": {
+                                            "data": {
+                                              "children": [
+                                                {
+                                                  "data": {
+                                                    "color": "#000000",
+                                                    "fontFamily": "Inter",
+                                                    "fontSize": 16,
+                                                    "fontWeight": 600,
+                                                    "height": 1.2,
+                                                    "text": "$item.produto",
+                                                    "textAlign": "left"
+                                                  },
+                                                  "type": "text"
+                                                },
+                                                {
+                                                  "data": {
+                                                    "color": "#6F6F6F",
+                                                    "fontFamily": "Inter",
+                                                    "fontSize": 13,
+                                                    "fontWeight": 400,
+                                                    "height": 1.2,
+                                                    "text": "#${index} · $item.status",
+                                                    "textAlign": "left"
+                                                  },
+                                                  "type": "text"
+                                                }
+                                              ],
+                                              "crossAxisAlignment": "start",
+                                              "mainAxisAlignment": "start",
+                                              "mainAxisSize": "min",
+                                              "spacing": 2
                                             },
-                                            {
-                                              "data": {
-                                                "color": "#6F6F6F",
-                                                "fontFamily": "Inter",
-                                                "fontSize": 13,
-                                                "fontWeight": 400,
-                                                "height": 1.2,
-                                                "text": "#${index} · $item.status",
-                                                "textAlign": "left"
-                                              },
-                                              "type": "text"
-                                            }
-                                          ],
-                                          "crossAxisAlignment": "start",
-                                          "mainAxisAlignment": "start",
-                                          "mainAxisSize": "min",
-                                          "spacing": 2
+                                            "type": "column"
+                                          }
                                         },
-                                        "type": "column"
+                                        "type": "container"
+                                      },
+                                      {
+                                        "data": {
+                                          "color": "#000000",
+                                          "fontFamily": "Inter",
+                                          "fontSize": 16,
+                                          "fontWeight": 700,
+                                          "height": 1.2,
+                                          "text": "R$$ $item.total",
+                                          "textAlign": "left"
+                                        },
+                                        "type": "text"
                                       }
-                                    },
-                                    "type": "container"
+                                    ],
+                                    "crossAxisAlignment": "center",
+                                    "mainAxisAlignment": "spaceBetween",
+                                    "mainAxisSize": "max",
+                                    "spacing": 8
                                   },
-                                  {
-                                    "data": {
-                                      "color": "#000000",
-                                      "fontFamily": "Inter",
-                                      "fontSize": 16,
-                                      "fontWeight": 700,
-                                      "height": 1.2,
-                                      "text": "R$$ $item.total",
-                                      "textAlign": "left"
-                                    },
-                                    "type": "text"
-                                  }
-                                ],
-                                "crossAxisAlignment": "center",
-                                "mainAxisAlignment": "spaceBetween",
-                                "mainAxisSize": "max",
-                                "spacing": 8
+                                  "type": "row"
+                                },
+                                "decoration": {
+                                  "color": "#F4F4F4"
+                                },
+                                "height": 64,
+                                "padding": [
+                                  12,
+                                  12,
+                                  12,
+                                  12
+                                ]
                               },
-                              "type": "row"
+                              "type": "container"
                             },
-                            "decoration": {
-                              "color": "#F4F4F4"
-                            },
-                            "height": 64,
-                            "padding": [
-                              12,
-                              12,
-                              12,
-                              12
-                            ]
+                            "lazy": true,
+                            "source": "pedidos",
+                            "spacing": 8
                           },
-                          "type": "container"
-                        },
-                        "source": "pedidos",
-                        "spacing": 8
+                          "type": "repeat"
+                        }
                       },
-                      "type": "repeat"
+                      "type": "expanded"
                     }
                   ],
                   "crossAxisAlignment": "stretch",
                   "mainAxisAlignment": "start",
-                  "mainAxisSize": "min",
+                  "mainAxisSize": "max",
                   "spacing": 8
                 },
                 "type": "column"
-              }
+              },
+              "clip": true,
+              "height": 240
             },
             "type": "container"
           },

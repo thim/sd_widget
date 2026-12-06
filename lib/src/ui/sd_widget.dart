@@ -69,6 +69,7 @@ class SDWidget extends StatelessWidget {
   /// [itemCount] returns the total number of items.
   /// [viewRegistry] is required and contains the widget builders.
   ///
+  @Deprecated('Use o nó repeat com "lazy": true e os dados da tela (dataRoot). Mantido por compatibilidade.')
   SDWidget.listDataBuilder({
     required String fromJson,
     required ItemDataBuilder itemData,

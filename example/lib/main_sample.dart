@@ -77,15 +77,8 @@ class _MyHomePageState extends State<MyHomePage> {
               viewRegistry: registry,
             ),
             SDWidget.fromJson(json5Data, viewRegistry: registry),
-            SDWidget.listDataBuilder(
-              fromJson: json6Data,
-              viewRegistry: registry,
-              itemCount: (id) => mockList.length,
-              itemData: (id, index) {
-                final item = mockList[index];
-                return {"\$title": item['title'], "\$subtitle": item['category'], "\$trailing": item['value']};
-              },
-            ),
+            // Lista com rolagem a partir dos dados da tela (substitui listDataBuilder).
+            SDWidget.fromJson(json6Data, viewRegistry: registry, dataRoot: {'cardapio': mockList}),
           ],
         ),
       ),

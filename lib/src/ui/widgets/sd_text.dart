@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'package:sd_widget/src/core/sd_registry.dart';
-import 'package:sd_widget/src/core/sd_template.dart';
 import 'package:sd_widget/src/ui/sd_data_builder.dart';
 import 'package:sd_widget/src/ui/widgets/decoder.dart';
 import 'package:sd_widget/src/ui/widgets/parser.dart';
@@ -16,15 +15,9 @@ class SDText implements BaseJsonWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final itemData = args['item_data'];
-    String text = args['text'];
-
-    if (itemData is Map && itemData.containsKey(text)) {
-      // Formato antigo de list_builder: o texto inteiro é a chave ("$title").
-      text = '${itemData[text] ?? ''}';
-    } else if (text.contains('\$')) {
-      text = fillTemplate(text, SDScope(registry?.dataScopeRoot, itemData is Map ? itemData : null));
-    }
+    // Sem `text` o nó é inválido: não desenha (como antes).
+    if (args['text'] == null) return const SizedBox.shrink();
+    final text = resolveText(args['text'], args, registry);
 
     final base = decodeTextStyle(textTheme, args['style']) ?? const TextStyle();
 

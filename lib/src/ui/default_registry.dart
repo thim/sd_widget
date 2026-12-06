@@ -34,7 +34,7 @@ JsonViewRegistry defaultWidget({JsonProcessor? processor}) {
 void _registerWidgets(Map<String, RegistryBuilder> builders, JsonViewRegistry registry) {
   builders.addAll({
     'text': (Map args) => SDText(args, registry),
-    'button': (Map args) => SDButton(args, registry.actionCallback),
+    'button': (Map args) => SDButton(args, registry.actionCallback, registry),
     'svg': (Map args) => SDSVG(args),
     'padding': (Map args) => SDPadding(args, registry),
     'column': (Map args) => SDColumn(args, registry),
@@ -44,8 +44,8 @@ void _registerWidgets(Map<String, RegistryBuilder> builders, JsonViewRegistry re
     'sized_box': (Map args) => SDSizedBox(args, registry),
     'container': (Map args) => SDContainer(args, registry),
     'expanded': (Map args) => SDExpanded(args, registry),
-    'tile': (Map args) => SDTile(args),
-    'list_tile': (Map args) => SDListTile(args),
+    'tile': (Map args) => SDTile(args, registry),
+    'list_tile': (Map args) => SDListTile(args, registry),
     'list_builder': (Map args) => SDListBuilder(args, registry.listDataBuilder, registry),
     'stack': (Map args) => SDStack(args, registry),
     'positioned': (Map args) => SDPositioned(args, registry),
