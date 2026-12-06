@@ -39,10 +39,12 @@ void _walk(dynamic node, void Function(String type, Map data) visit) {
 dynamic _sample(dynamic doc) => doc is Map && doc['meta'] is Map ? doc['meta']['sample'] : null;
 
 /// Textos que precisam aparecer na tela, já com os campos preenchidos pelos
-/// dados de exemplo (`meta.sample`) — inclusive em cada item de `repeat`.
-List<String> _expectedTexts(dynamic doc) {
+/// dados de exemplo (`meta.sample`), e quantos SVGs são desenhados — inclusive
+/// em cada item de `repeat`.
+(List<String>, int) _expected(dynamic doc) {
   final sample = _sample(doc);
   final out = <String>[];
+  var svgs = 0;
   void add(dynamic v, Map? items) {
     if (v is! String || v.isEmpty) return;
     if (items != null && items.containsKey(v)) return; // formato antigo de list_builder
@@ -70,8 +72,11 @@ List<String> _expectedTexts(dynamic doc) {
         add(data['subtitle'], items);
         add(data['trailing'], items);
       case 'tile':
+        svgs++;
         add(data['title'], items);
         add(data['subtitle'], items);
+      case 'svg':
+        svgs++;
       case 'repeat':
         final (_, list) = SDScope(sample, items).lookup('${data['source'] ?? '.'}');
         if (list is List) {
@@ -90,7 +95,7 @@ List<String> _expectedTexts(dynamic doc) {
   }
 
   visit(doc, null);
-  return out;
+  return (out, svgs);
 }
 
 void main() {
@@ -138,13 +143,10 @@ void main() {
       expect(tester.takeException(), isNull);
       // Erros de construção viram SizedBox.shrink silenciosamente; conferir o
       // conteúdo garante que cada nó realmente chegou na tela.
-      for (final t in _expectedTexts(doc)) {
+      final (texts, svgs) = _expected(doc);
+      for (final t in texts) {
         expect(find.text(t), findsWidgets, reason: 'texto "$t" não renderizou');
       }
-      var svgs = 0;
-      _walk(doc, (type, _) {
-        if (type == 'svg' || type == 'tile') svgs++;
-      });
       expect(find.byType(SvgPicture), findsNWidgets(svgs));
     });
   }

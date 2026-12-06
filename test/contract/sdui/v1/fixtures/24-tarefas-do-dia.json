@@ -1,0 +1,509 @@
+{
+  "data": {
+    "child": {
+      "data": {
+        "children": [
+          {
+            "data": {
+              "child": {
+                "data": {
+                  "children": [
+                    {
+                      "data": {
+                        "child": {
+                          "data": {
+                            "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path d=\"M3 6 H21 M3 12 H21 M3 18 H21\" fill=\"none\" stroke=\"#3d5a73\" stroke-width=\"1.8\"/></svg>"
+                          },
+                          "type": "svg"
+                        },
+                        "height": 24,
+                        "width": 24
+                      },
+                      "type": "sized_box"
+                    },
+                    {
+                      "data": {
+                        "child": {
+                          "data": {
+                            "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"26\" height=\"27\" viewBox=\"0 0 26 27\"><path d=\"M3 25 V12 A10 10 0 0 1 23 12 V25 L19.7 22.5 L16.3 25 L13 22.5 L9.7 25 L6.3 22.5 Z M10 12 A0.8 0.8 0 1 0 10 12.01 M16 12 A0.8 0.8 0 1 0 16 12.01\" fill=\"none\" stroke=\"#3d5a73\" stroke-width=\"1.6\"/></svg>"
+                          },
+                          "type": "svg"
+                        },
+                        "height": 27,
+                        "width": 26
+                      },
+                      "type": "sized_box"
+                    },
+                    {
+                      "data": {
+                        "child": {
+                          "data": {
+                            "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"26\" height=\"24\" viewBox=\"0 0 26 24\"><path d=\"M5 3 H21 A2.5 2.5 0 0 1 23.5 5.5 V15.5 A2.5 2.5 0 0 1 21 18 H15 L12 22 L9 18 H5 A2.5 2.5 0 0 1 2.5 15.5 V5.5 A2.5 2.5 0 0 1 5 3 Z M8 9 H18 M8 13 H15\" fill=\"none\" stroke=\"#3d5a73\" stroke-width=\"1.6\"/></svg>"
+                          },
+                          "type": "svg"
+                        },
+                        "height": 24,
+                        "width": 26
+                      },
+                      "type": "sized_box"
+                    }
+                  ],
+                  "crossAxisAlignment": "center",
+                  "mainAxisAlignment": "spaceBetween",
+                  "mainAxisSize": "max"
+                },
+                "type": "row"
+              },
+              "padding": [
+                12,
+                10,
+                12,
+                10
+              ]
+            },
+            "type": "container"
+          },
+          {
+            "data": {
+              "child": {
+                "data": {
+                  "child": {
+                    "data": {
+                      "children": [
+                        {
+                          "data": {
+                            "child": {
+                              "data": {
+                                "children": [
+                                  {
+                                    "data": {
+                                      "child": {
+                                        "data": {
+                                          "children": [
+                                            {
+                                              "data": {
+                                                "color": "#3D5A73",
+                                                "fontFamily": "Inter",
+                                                "fontSize": 24,
+                                                "fontWeight": 300,
+                                                "height": 1.2,
+                                                "text": "$hoje.dia",
+                                                "textAlign": "left"
+                                              },
+                                              "type": "text"
+                                            }
+                                          ],
+                                          "crossAxisAlignment": "center",
+                                          "mainAxisAlignment": "center",
+                                          "mainAxisSize": "max"
+                                        },
+                                        "type": "row"
+                                      },
+                                      "decoration": {
+                                        "borderColor": "#3D5A73",
+                                        "radius": 21,
+                                        "width": 1
+                                      },
+                                      "height": 42,
+                                      "width": 42
+                                    },
+                                    "type": "container"
+                                  },
+                                  {
+                                    "data": {
+                                      "child": {
+                                        "data": {
+                                          "children": [
+                                            {
+                                              "data": {
+                                                "color": "#3D5A73",
+                                                "fontFamily": "Inter",
+                                                "fontSize": 8,
+                                                "fontWeight": 400,
+                                                "height": 1.2,
+                                                "text": "HOJE",
+                                                "textAlign": "left"
+                                              },
+                                              "type": "text"
+                                            },
+                                            {
+                                              "data": {
+                                                "color": "#3D5A73",
+                                                "fontFamily": "Inter",
+                                                "fontSize": 26,
+                                                "fontWeight": 300,
+                                                "height": 1.2,
+                                                "text": "$hoje.semana",
+                                                "textAlign": "left"
+                                              },
+                                              "type": "text"
+                                            }
+                                          ],
+                                          "crossAxisAlignment": "start",
+                                          "mainAxisAlignment": "start",
+                                          "mainAxisSize": "min"
+                                        },
+                                        "type": "column"
+                                      }
+                                    },
+                                    "type": "container"
+                                  },
+                                  {
+                                    "data": {
+                                      "child": {
+                                        "data": {
+                                          "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 14 14\"><path d=\"M2 5 L7 10 L12 5\" fill=\"none\" stroke=\"#3d5a73\" stroke-width=\"1.6\"/></svg>"
+                                        },
+                                        "type": "svg"
+                                      },
+                                      "height": 14,
+                                      "width": 14
+                                    },
+                                    "type": "sized_box"
+                                  }
+                                ],
+                                "crossAxisAlignment": "center",
+                                "mainAxisAlignment": "start",
+                                "mainAxisSize": "max",
+                                "spacing": 8
+                              },
+                              "type": "row"
+                            }
+                          },
+                          "type": "container"
+                        },
+                        {
+                          "data": {
+                            "child": {
+                              "data": {
+                                "children": [
+                                  {
+                                    "data": {
+                                      "child": {
+                                        "data": {
+                                          "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"22\" height=\"19\" viewBox=\"0 0 22 19\"><path d=\"M6 14 A4.5 4.5 0 0 1 6.5 5.1 A6 6 0 0 1 17.5 6 A4 4 0 0 1 17 14 Z M8 16.5 V17.5 M11 15.5 V16.5 M14 16.5 V17.5\" fill=\"none\" stroke=\"#3d5a73\" stroke-width=\"1\"/></svg>"
+                                        },
+                                        "type": "svg"
+                                      },
+                                      "height": 19,
+                                      "width": 22
+                                    },
+                                    "type": "sized_box"
+                                  },
+                                  {
+                                    "data": {
+                                      "color": "#3D5A73",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 15,
+                                      "fontWeight": 400,
+                                      "height": 1.2,
+                                      "text": "$clima.chuva% - $clima.descricao",
+                                      "textAlign": "left"
+                                    },
+                                    "type": "text"
+                                  }
+                                ],
+                                "crossAxisAlignment": "center",
+                                "mainAxisAlignment": "center",
+                                "mainAxisSize": "max",
+                                "spacing": 6
+                              },
+                              "type": "row"
+                            }
+                          },
+                          "type": "container"
+                        },
+                        {
+                          "data": {
+                            "child": {
+                              "data": {
+                                "children": [
+                                  {
+                                    "data": {
+                                      "color": "#3D5A73",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 26,
+                                      "fontWeight": 300,
+                                      "height": 1.2,
+                                      "text": "Tarefas do dia",
+                                      "textAlign": "left"
+                                    },
+                                    "type": "text"
+                                  },
+                                  {
+                                    "data": {
+                                      "child": {
+                                        "data": {
+                                          "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"26\" height=\"26\" viewBox=\"0 0 26 26\"><path d=\"M13 1.5 A11.5 11.5 0 1 1 12.99 1.5 M7.5 12 A5.5 5.5 0 0 1 17.6 9.5 M17.8 6 V9.8 H14 M18.5 14 A5.5 5.5 0 0 1 8.4 16.5 M8.2 20 V16.2 H12\" fill=\"none\" stroke=\"#3d5a73\" stroke-width=\"1.6\"/></svg>"
+                                        },
+                                        "type": "svg"
+                                      },
+                                      "height": 26,
+                                      "width": 26
+                                    },
+                                    "type": "sized_box"
+                                  }
+                                ],
+                                "crossAxisAlignment": "center",
+                                "mainAxisAlignment": "spaceBetween",
+                                "mainAxisSize": "max",
+                                "spacing": 8
+                              },
+                              "type": "row"
+                            }
+                          },
+                          "type": "container"
+                        },
+                        {
+                          "data": {
+                            "child": {
+                              "data": {
+                                "children": [
+                                  {
+                                    "data": {
+                                      "crossAxisAlignment": "stretch",
+                                      "direction": "vertical",
+                                      "item": {
+                                        "data": {
+                                          "child": {
+                                            "data": {
+                                              "children": [
+                                                {
+                                                  "data": {
+                                                    "color": "#3D5A73",
+                                                    "fontFamily": "Inter",
+                                                    "fontSize": 13,
+                                                    "fontWeight": 600,
+                                                    "height": 1.2,
+                                                    "text": "$item.local",
+                                                    "textAlign": "left"
+                                                  },
+                                                  "type": "text"
+                                                },
+                                                {
+                                                  "data": {
+                                                    "color": "#3D5A73",
+                                                    "fontFamily": "Inter",
+                                                    "fontSize": 10,
+                                                    "fontWeight": 400,
+                                                    "height": 1.2,
+                                                    "text": "$item.descricao",
+                                                    "textAlign": "left"
+                                                  },
+                                                  "type": "text"
+                                                },
+                                                {
+                                                  "data": {
+                                                    "child": {
+                                                      "data": {
+                                                        "children": [
+                                                          {
+                                                            "data": {
+                                                              "child": {
+                                                                "data": {
+                                                                  "children": [
+                                                                    {
+                                                                      "data": {
+                                                                        "child": {
+                                                                          "data": {
+                                                                            "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"18\" viewBox=\"0 0 14 18\"><path d=\"M7 16.5 C7 16.5 1.5 11 1.5 7 A5.5 5.5 0 0 1 12.5 7 C12.5 11 7 16.5 7 16.5 Z M7 4.7 A2.3 2.3 0 1 1 6.99 4.7\" fill=\"none\" stroke=\"#2e8b8b\" stroke-width=\"1.3\"/></svg>"
+                                                                          },
+                                                                          "type": "svg"
+                                                                        },
+                                                                        "height": 18,
+                                                                        "width": 14
+                                                                      },
+                                                                      "type": "sized_box"
+                                                                    }
+                                                                  ],
+                                                                  "crossAxisAlignment": "center",
+                                                                  "mainAxisAlignment": "center",
+                                                                  "mainAxisSize": "max"
+                                                                },
+                                                                "type": "row"
+                                                              },
+                                                              "decoration": {
+                                                                "color": "#D3E8E8",
+                                                                "radius": 14
+                                                              },
+                                                              "height": 28,
+                                                              "width": 28
+                                                            },
+                                                            "type": "container"
+                                                          },
+                                                          {
+                                                            "data": {
+                                                              "color": "#3D5A73",
+                                                              "fontFamily": "Inter",
+                                                              "fontSize": 11,
+                                                              "fontWeight": 400,
+                                                              "height": 1.2,
+                                                              "text": "$item.visita",
+                                                              "textAlign": "left"
+                                                            },
+                                                            "type": "text"
+                                                          }
+                                                        ],
+                                                        "crossAxisAlignment": "center",
+                                                        "mainAxisAlignment": "start",
+                                                        "mainAxisSize": "min",
+                                                        "spacing": 14
+                                                      },
+                                                      "type": "row"
+                                                    },
+                                                    "padding": [
+                                                      0,
+                                                      6,
+                                                      0,
+                                                      2
+                                                    ]
+                                                  },
+                                                  "type": "container"
+                                                },
+                                                {
+                                                  "data": {
+                                                    "child": {
+                                                      "data": {
+                                                        "children": [
+                                                          {
+                                                            "data": {
+                                                              "child": {
+                                                                "data": {
+                                                                  "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"12\" viewBox=\"0 0 13 12\"><path d=\"M6.5 1 C10 1 12.5 3 12.5 5.5 C12.5 8 10 10 6.5 10 L3 11.5 L3.8 9 C2 8.2 0.5 7 0.5 5.5 C0.5 3 3 1 6.5 1 Z\" fill=\"#ede7f3\" stroke=\"#9a8fb0\" stroke-width=\"0.8\"/></svg>"
+                                                                },
+                                                                "type": "svg"
+                                                              },
+                                                              "height": 12,
+                                                              "width": 13
+                                                            },
+                                                            "type": "sized_box"
+                                                          },
+                                                          {
+                                                            "data": {
+                                                              "color": "#3D5A73",
+                                                              "fontFamily": "Inter",
+                                                              "fontSize": 11,
+                                                              "fontWeight": 400,
+                                                              "height": 1.2,
+                                                              "text": "$item.obs",
+                                                              "textAlign": "left"
+                                                            },
+                                                            "type": "text"
+                                                          }
+                                                        ],
+                                                        "crossAxisAlignment": "center",
+                                                        "mainAxisAlignment": "start",
+                                                        "mainAxisSize": "min",
+                                                        "spacing": 5
+                                                      },
+                                                      "type": "row"
+                                                    }
+                                                  },
+                                                  "type": "container"
+                                                }
+                                              ],
+                                              "crossAxisAlignment": "start",
+                                              "mainAxisAlignment": "start",
+                                              "mainAxisSize": "min",
+                                              "spacing": 3
+                                            },
+                                            "type": "column"
+                                          },
+                                          "decoration": {
+                                            "borderColor": "#3D5A73",
+                                            "radius": 6,
+                                            "width": 1
+                                          },
+                                          "padding": [
+                                            15,
+                                            10,
+                                            15,
+                                            10
+                                          ]
+                                        },
+                                        "type": "container"
+                                      },
+                                      "source": "tarefas",
+                                      "spacing": 11
+                                    },
+                                    "type": "repeat"
+                                  }
+                                ],
+                                "crossAxisAlignment": "stretch",
+                                "mainAxisAlignment": "start",
+                                "mainAxisSize": "min",
+                                "spacing": 11
+                              },
+                              "type": "column"
+                            }
+                          },
+                          "type": "container"
+                        }
+                      ],
+                      "crossAxisAlignment": "stretch",
+                      "mainAxisAlignment": "start",
+                      "mainAxisSize": "max",
+                      "spacing": 22
+                    },
+                    "type": "column"
+                  },
+                  "padding": [
+                    21,
+                    14,
+                    21,
+                    24
+                  ]
+                },
+                "type": "container"
+              }
+            },
+            "type": "expanded"
+          }
+        ],
+        "crossAxisAlignment": "stretch",
+        "mainAxisAlignment": "start",
+        "mainAxisSize": "max"
+      },
+      "type": "column"
+    },
+    "clip": true,
+    "decoration": {
+      "color": "#EEF5F9"
+    },
+    "height": "infinity",
+    "width": "infinity"
+  },
+  "meta": {
+    "file": "demo",
+    "frame": "65656565-6565-4565-a565-656565656565",
+    "name": "Tarefas do dia",
+    "route": "/tarefas-do-dia",
+    "sample": {
+      "clima": {
+        "chuva": 77,
+        "descricao": "chuva leve"
+      },
+      "hoje": {
+        "dia": 5,
+        "semana": "Sábado"
+      },
+      "tarefas": [
+        {
+          "descricao": "Ao lado do restaurante Vilanni no Jardim Myrian.",
+          "local": "Colonia Vilanni Restaurante",
+          "obs": "ração",
+          "visita": "Thiago visitou este local."
+        },
+        {
+          "descricao": "Colônia ao lado da Sanasa na entrada do Jardim Miriam.",
+          "local": "Vizinhos da Sanasa",
+          "obs": "ração",
+          "visita": "Thiago visitou este local."
+        }
+      ]
+    },
+    "source": "kanvas"
+  },
+  "sdui": 1,
+  "type": "container"
+}
