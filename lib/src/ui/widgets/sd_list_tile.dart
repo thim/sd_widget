@@ -1,27 +1,24 @@
 import 'package:flutter/material.dart';
 
+import 'package:sd_widget/src/core/sd_registry.dart';
 import 'package:sd_widget/src/ui/sd_data_builder.dart';
+import 'package:sd_widget/src/ui/widgets/sd_common.dart';
 
 class SDListTile implements BaseJsonWidget {
   final Map args;
+  final JsonViewRegistry? registry;
 
-  SDListTile(this.args);
+  SDListTile(this.args, [this.registry]);
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
       title: Text(replace('title')),
-      subtitle: Text(replace("subtitle")),
-      trailing: Text(replace("trailing")),
+      subtitle: Text(replace('subtitle')),
+      trailing: Text(replace('trailing')),
     );
   }
 
-  String replace(String key) {
-    final itemData = args['item_data'];
-    String text = args[key];
-    if (text.startsWith('\$') && itemData is Map) {
-      text = itemData[text] ?? "";
-    }
-    return text;
-  }
+  /// `"$title"` (item_data antigo) ou campos `$item.campo` dos dados.
+  String replace(String key) => resolveText(args[key], args, registry);
 }

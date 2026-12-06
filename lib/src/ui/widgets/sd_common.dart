@@ -1,4 +1,5 @@
 import 'package:sd_widget/src/core/sd_registry.dart';
+import 'package:sd_widget/src/core/sd_template.dart';
 import 'package:sd_widget/src/ui/sd_data_builder.dart';
 
 /// item_data herdado do nó pai (listas alimentadas por dados).
@@ -32,4 +33,19 @@ int? parseInt(dynamic value) {
   if (value is double) return value.round();
   if (value is String) return int.tryParse(value);
   return null;
+}
+
+/// Texto de uma propriedade com os campos de dados preenchidos.
+///
+/// - formato antigo de list_builder: o texto inteiro é uma chave de item_data
+///   (`"$title"`);
+/// - campos `$caminho` / `${caminho}` resolvidos com os dados da tela e o item
+///   do `repeat` em volta.
+String resolveText(dynamic value, Map args, [JsonViewRegistry? registry]) {
+  if (value == null) return '';
+  final text = '$value';
+  final itemData = args['item_data'];
+  if (itemData is Map && itemData.containsKey(text)) return '${itemData[text] ?? ''}';
+  if (!text.contains(r'$')) return text;
+  return fillTemplate(text, SDScope(registry?.dataScopeRoot, itemData is Map ? itemData : null));
 }

@@ -82,6 +82,10 @@ class SDWrap implements BaseJsonWidget {
 
 /// Repete `item` para cada elemento da lista em `source` (caminho nos dados).
 /// Cada item recebe `item` e `index` em item_data (`$item.campo`, `$index`).
+///
+/// Com `lazy: true` vira uma lista com rolagem que monta só os itens visíveis
+/// (`ListView.builder`) — substitui o antigo `list_builder`. Precisa de tamanho
+/// limitado no eixo da lista (o kanvas exporta dentro de `expanded`).
 class SDRepeat implements BaseJsonWidget {
   final Map args;
   final JsonViewRegistry registry;
@@ -95,19 +99,42 @@ class SDRepeat implements BaseJsonWidget {
     final template = args['item'];
     if (list is! List || template is! Map<String, dynamic>) return const SizedBox.shrink();
 
-    final children = <Widget>[];
-    for (var i = 0; i < list.length; i++) {
+    Widget itemAt(BuildContext context, int i) {
       final data = JsonViewDataBuilder(registry)..fromMap(template, itemData: {...parent, 'item': list[i], 'index': i});
-      children.add(data.build(context));
+      return data.build(context);
     }
+
     final spacing = parseDouble(args['spacing'], 0.0)!;
+    final horizontal = args['direction'] == 'horizontal';
+
+    if (args['lazy'] == true) {
+      // ListView estica os itens no eixo cruzado; start/center/end alinham.
+      final align = switch (args['crossAxisAlignment']) {
+        'center' => horizontal ? Alignment.center : Alignment.topCenter,
+        'end' => horizontal ? Alignment.bottomLeft : Alignment.topRight,
+        'start' => Alignment.topLeft,
+        _ => null,
+      };
+      return ListView.separated(
+        scrollDirection: horizontal ? Axis.horizontal : Axis.vertical,
+        padding: EdgeInsets.zero,
+        itemCount: list.length,
+        separatorBuilder: (_, __) => SizedBox(width: horizontal ? spacing : 0, height: horizontal ? 0 : spacing),
+        itemBuilder: (context, i) {
+          final item = itemAt(context, i);
+          return align == null ? item : Align(alignment: align, child: item);
+        },
+      );
+    }
+
+    final children = [for (var i = 0; i < list.length; i++) itemAt(context, i)];
     final cross = switch (args['crossAxisAlignment']) {
       'center' => CrossAxisAlignment.center,
       'end' => CrossAxisAlignment.end,
       'stretch' => CrossAxisAlignment.stretch,
       _ => CrossAxisAlignment.start,
     };
-    return args['direction'] == 'horizontal'
+    return horizontal
         ? Row(mainAxisSize: MainAxisSize.min, spacing: spacing, crossAxisAlignment: cross, children: children)
         : Column(mainAxisSize: MainAxisSize.min, spacing: spacing, crossAxisAlignment: cross, children: children);
   }

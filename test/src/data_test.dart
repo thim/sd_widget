@@ -124,4 +124,95 @@ void main() {
     await tester.pumpWidget(app('Bia'));
     expect(find.text('Olá, Bia'), findsOneWidget);
   });
+
+  group('repeat com lazy (lista com rolagem)', () {
+    final pedidos = [
+      for (var i = 0; i < 1000; i++) {'produto': 'Item $i'},
+    ];
+    Map<String, dynamic> lazyDoc({String direction = 'vertical'}) => {
+          'type': 'sized_box',
+          'data': <String, dynamic>{
+            'height': 300,
+            'width': 300,
+            'child': {
+              'type': 'repeat',
+              'data': {
+                'source': 'pedidos',
+                'lazy': true,
+                'direction': direction,
+                'spacing': 8,
+                'item': {
+                  'type': 'sized_box',
+                  'data': {'height': 40, 'width': 120, 'child': text(r'$item.produto')},
+                },
+              },
+            },
+          },
+        };
+
+    testWidgets('monta só os itens visíveis e rola', (tester) async {
+      await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+          body: SDWidget.fromJson(jsonEncode(lazyDoc()), viewRegistry: defaultWidget(), dataRoot: {'pedidos': pedidos}),
+        ),
+      ));
+      expect(find.byType(ListView), findsOneWidget);
+      expect(find.text('Item 0'), findsOneWidget);
+      expect(find.text('Item 999'), findsNothing);
+      final built = find.textContaining('Item ').evaluate().length;
+      expect(built, lessThan(20), reason: 'só o que cabe em 300 px (+ cache)');
+
+      await tester.scrollUntilVisible(find.text('Item 120'), 500, scrollable: find.byType(Scrollable).first);
+      expect(find.text('Item 120'), findsOneWidget);
+    });
+
+    testWidgets('horizontal', (tester) async {
+      await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+          body: SDWidget.fromJson(jsonEncode(lazyDoc(direction: 'horizontal')),
+              viewRegistry: defaultWidget(), dataRoot: {'pedidos': pedidos}),
+        ),
+      ));
+      expect(tester.widget<ListView>(find.byType(ListView)).scrollDirection, Axis.horizontal);
+      expect(tester.getTopLeft(find.text('Item 1')).dx - tester.getTopLeft(find.text('Item 0')).dx, 128);
+    });
+  });
+
+  testWidgets('list_tile, tile e button também resolvem campos', (tester) async {
+    final doc = {
+      'type': 'column',
+      'data': {
+        'children': [
+          {
+            'type': 'repeat',
+            'data': {
+              'source': 'cardapio',
+              'item': {
+                'type': 'list_tile',
+                'data': {'title': r'$item.title', 'subtitle': r'$item.category', 'trailing': r'R$$ $item.value'},
+              },
+            },
+          },
+          {
+            'type': 'button',
+            'data': {'text': r'Pagar R$$ $total'},
+          },
+        ],
+      },
+    };
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: SDWidget.fromJson(jsonEncode(doc), viewRegistry: defaultWidget(), dataRoot: {
+          'total': '42,00',
+          'cardapio': [
+            {'title': 'Café', 'category': 'Bebidas', 'value': '12,00'},
+          ],
+        }),
+      ),
+    ));
+    expect(find.text('Café'), findsOneWidget);
+    expect(find.text('Bebidas'), findsOneWidget);
+    expect(find.text(r'R$ 12,00'), findsOneWidget);
+    expect(find.text(r'Pagar R$ 42,00'), findsOneWidget);
+  });
 }

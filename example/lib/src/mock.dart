@@ -104,15 +104,16 @@ const json6Data = '''{
                 "height": 400.0,
                 "width": 200.0,
                 "child": {
-                    "type": "list_builder",
+                    "type": "repeat",
                     "data": {
-                        "id": "list",
-                        "builder": {
+                        "source": "cardapio",
+                        "lazy": true,
+                        "item": {
                             "type": "list_tile",
                             "data": {
-                                "title": "\$title",
-                                "subtitle": "\$subtitle",
-                                "trailing": "\$trailing"
+                                "title": "\$item.title",
+                                "subtitle": "\$item.category",
+                                "trailing": "R\$\$ \$item.value"
                             }
                         }
                     }

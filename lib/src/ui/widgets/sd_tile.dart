@@ -3,7 +3,9 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
+import 'package:sd_widget/src/core/sd_registry.dart';
 import 'package:sd_widget/src/ui/sd_data_builder.dart';
+import 'package:sd_widget/src/ui/widgets/sd_common.dart';
 import 'package:sd_widget/src/ui/widgets/decoder.dart';
 import 'package:sd_widget/src/ui/widgets/parser.dart';
 
@@ -13,8 +15,9 @@ const _base64Image = "data:image/svg+xml;base64,";
 
 class SDTile implements BaseJsonWidget {
   final Map args;
+  final JsonViewRegistry? registry;
 
-  SDTile(this.args);
+  SDTile(this.args, [this.registry]);
 
   @override
   Widget build(BuildContext context) {
@@ -38,12 +41,12 @@ class SDTile implements BaseJsonWidget {
         ),
         leading: SvgPicture.memory(svg, fit: BoxFit.contain, height: 72.0),
         title: Text(
-          args["title"],
+          resolveText(args["title"], args, registry),
           overflow: TextOverflow.ellipsis,
           maxLines: 3,
         ),
         subtitle: Text(
-          args["subtitle"],
+          resolveText(args["subtitle"], args, registry),
           overflow: TextOverflow.ellipsis,
           maxLines: 2,
         ),
