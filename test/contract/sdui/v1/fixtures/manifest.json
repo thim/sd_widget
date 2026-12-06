@@ -183,6 +183,22 @@
         "sized_box",
         "text"
       ]
+    },
+    {
+      "file": "24-tarefas-do-dia.json",
+      "requires": [],
+      "status": "current",
+      "title": "24-tarefas-do-dia",
+      "types": [
+        "column",
+        "container",
+        "expanded",
+        "repeat",
+        "row",
+        "sized_box",
+        "svg",
+        "text"
+      ]
     }
   ],
   "version": 1
