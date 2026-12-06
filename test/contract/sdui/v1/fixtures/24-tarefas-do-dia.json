@@ -270,27 +270,39 @@
                                               "children": [
                                                 {
                                                   "data": {
-                                                    "color": "#3D5A73",
-                                                    "fontFamily": "Inter",
-                                                    "fontSize": 13,
-                                                    "fontWeight": 600,
-                                                    "height": 1.2,
-                                                    "text": "$item.local",
-                                                    "textAlign": "left"
+                                                    "child": {
+                                                      "data": {
+                                                        "color": "#3D5A73",
+                                                        "fontFamily": "Inter",
+                                                        "fontSize": 13,
+                                                        "fontWeight": 600,
+                                                        "height": 1.2,
+                                                        "text": "$item.local",
+                                                        "textAlign": "left"
+                                                      },
+                                                      "type": "text"
+                                                    },
+                                                    "width": "infinity"
                                                   },
-                                                  "type": "text"
+                                                  "type": "sized_box"
                                                 },
                                                 {
                                                   "data": {
-                                                    "color": "#3D5A73",
-                                                    "fontFamily": "Inter",
-                                                    "fontSize": 10,
-                                                    "fontWeight": 400,
-                                                    "height": 1.2,
-                                                    "text": "$item.descricao",
-                                                    "textAlign": "left"
+                                                    "child": {
+                                                      "data": {
+                                                        "color": "#3D5A73",
+                                                        "fontFamily": "Inter",
+                                                        "fontSize": 10,
+                                                        "fontWeight": 400,
+                                                        "height": 1.2,
+                                                        "text": "$item.descricao",
+                                                        "textAlign": "left"
+                                                      },
+                                                      "type": "text"
+                                                    },
+                                                    "width": "infinity"
                                                   },
-                                                  "type": "text"
+                                                  "type": "sized_box"
                                                 },
                                                 {
                                                   "data": {
