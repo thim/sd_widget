@@ -193,9 +193,11 @@
         "column",
         "container",
         "expanded",
+        "positioned",
         "repeat",
         "row",
         "sized_box",
+        "stack",
         "svg",
         "text"
       ]
