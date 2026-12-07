@@ -173,7 +173,8 @@ SD Widget comes with a comprehensive set of pre-built widgets:
 | `SDListView` | Scrollable list | `listview` |
 | `SDListTile` | List item | `list_tile` |
 | `SDTile` | Custom tile | `tile` |
-| `SDListBuilder` | Dynamic list | `list_builder` |
+| `SDListBuilder` | Dynamic list (**obsoleto**: use `repeat` com `lazy: true`) | `list_builder` |
+| `SDRepeat` | Um item por elemento de uma lista dos dados; `lazy: true` = lista com rolagem sob demanda | `repeat` |
 | `SDStack` | Free positioning (children use `positioned`) | `stack` |
 | `SDPositioned` | Absolute position inside `stack` | `positioned` |
 | `SDImage` | Network image (PNG/JPEG/GIF/WebP) | `image` |
@@ -294,6 +295,18 @@ uma lista dos dados, e dentro dele valem `$item.campo` e `$index`. O app passa o
 SDWidget.fromJson(json, viewRegistry: registry, dataRoot: {'user': {'name': 'Ana'}, 'pedidos': [...]});
 SDLayoutView(repository: layouts, layoutKey: 'pedidos', registry: registry, data: dados);
 ```
+
+Com `"lazy": true` o `repeat` vira uma lista com rolagem que monta só os itens visíveis
+(`ListView.builder`), para listas longas — ele substitui o `list_builder`/`SDWidget.listDataBuilder`,
+que continuam funcionando mas estão obsoletos:
+
+```jsonc
+// antes: list_builder + itemData em Dart com "$title"
+{ "type": "repeat", "data": { "source": "cardapio", "lazy": true,
+  "item": { "type": "list_tile", "data": { "title": "$item.title", "trailing": "R$$ $item.value" } } } }
+```
+
+`text`, `list_tile`, `tile`, `button` e `image` resolvem campos.
 
 No `SDLayoutView`, trocar `data` só redesenha: o layout em cache não é reprocessado.
 Telas exportadas pelo kanvas trazem dados de exemplo em `meta.sample`. `fillTemplate`,

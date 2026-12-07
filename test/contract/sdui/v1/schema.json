@@ -346,6 +346,8 @@
       "additionalProperties": false
     },
     "list_builder": {
+      "description": "OBSOLETO: use repeat com lazy: true (dados vêm da tela, não de um ListBuilder em Dart). Mantido por compatibilidade.",
+      "deprecated": true,
       "type": "object",
       "required": ["id", "builder"],
       "properties": {
@@ -366,6 +368,7 @@
         "direction": { "enum": ["vertical", "horizontal"] },
         "spacing": { "type": "number", "minimum": 0 },
         "crossAxisAlignment": { "enum": ["start", "center", "end", "stretch"] },
+        "lazy": { "type": "boolean", "description": "Lista com rolagem que monta só os itens visíveis (ListView.builder). Precisa de tamanho limitado no eixo da lista (o kanvas envolve em expanded)." },
         "item_data": { "$ref": "#/$defs/item_data" }
       },
       "additionalProperties": false
