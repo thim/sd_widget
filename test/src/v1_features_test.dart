@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sd_widget/sd_widget.dart';
 
@@ -26,6 +27,29 @@ BoxDecoration decorationOf(WidgetTester tester) =>
 
 void main() {
   mainPrioridadeAlta();
+  testWidgets('svg com width/height ocupa o tamanho pedido', (tester) async {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 0H10V10Z"/></svg>';
+    await pump(tester, {
+      'type': 'row',
+      'data': {
+        'children': [
+          {
+            'type': 'svg',
+            'data': {'img': svg, 'width': 24, 'height': 18},
+          },
+          {
+            'type': 'svg',
+            'data': {'img': svg},
+          },
+        ],
+      },
+    });
+    final pictures = find.byType(SvgPicture);
+    expect(pictures, findsNWidgets(2));
+    final box = find.ancestor(of: pictures.first, matching: find.byType(SizedBox)).first;
+    expect(tester.getSize(box), const Size(24, 18));
+    expect(find.ancestor(of: pictures.last, matching: find.byType(SizedBox)), findsNothing);
+  });
   group('text', () {
     testWidgets('fonte, tamanho, peso, altura, alinhamento e linhas', (tester) async {
       await pump(

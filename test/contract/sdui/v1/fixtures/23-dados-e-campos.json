@@ -5,41 +5,36 @@
         "children": [
           {
             "data": {
-              "child": {
-                "data": {
-                  "children": [
-                    {
-                      "data": {
-                        "fit": "cover",
-                        "height": 48,
-                        "semanticLabel": "Avatar",
-                        "url": "$user.avatar",
-                        "width": 48
-                      },
-                      "type": "image"
-                    },
-                    {
-                      "data": {
-                        "color": "#000000",
-                        "fontFamily": "Inter",
-                        "fontSize": 22,
-                        "fontWeight": 700,
-                        "height": 1.2,
-                        "text": "Olá, $user.name!",
-                        "textAlign": "left"
-                      },
-                      "type": "text"
-                    }
-                  ],
-                  "crossAxisAlignment": "center",
-                  "mainAxisAlignment": "start",
-                  "mainAxisSize": "max",
-                  "spacing": 12
+              "children": [
+                {
+                  "data": {
+                    "fit": "cover",
+                    "height": 48,
+                    "semanticLabel": "Avatar",
+                    "url": "$user.avatar",
+                    "width": 48
+                  },
+                  "type": "image"
                 },
-                "type": "row"
-              }
+                {
+                  "data": {
+                    "color": "#000000",
+                    "fontFamily": "Inter",
+                    "fontSize": 22,
+                    "fontWeight": 700,
+                    "height": 1.2,
+                    "text": "Olá, $user.name!",
+                    "textAlign": "left"
+                  },
+                  "type": "text"
+                }
+              ],
+              "crossAxisAlignment": "center",
+              "mainAxisAlignment": "start",
+              "mainAxisSize": "max",
+              "spacing": 12
             },
-            "type": "container"
+            "type": "row"
           },
           {
             "data": {
@@ -59,43 +54,38 @@
                                     "children": [
                                       {
                                         "data": {
-                                          "child": {
-                                            "data": {
-                                              "children": [
-                                                {
-                                                  "data": {
-                                                    "color": "#000000",
-                                                    "fontFamily": "Inter",
-                                                    "fontSize": 16,
-                                                    "fontWeight": 600,
-                                                    "height": 1.2,
-                                                    "text": "$item.produto",
-                                                    "textAlign": "left"
-                                                  },
-                                                  "type": "text"
-                                                },
-                                                {
-                                                  "data": {
-                                                    "color": "#6F6F6F",
-                                                    "fontFamily": "Inter",
-                                                    "fontSize": 13,
-                                                    "fontWeight": 400,
-                                                    "height": 1.2,
-                                                    "text": "#${index} · $item.status",
-                                                    "textAlign": "left"
-                                                  },
-                                                  "type": "text"
-                                                }
-                                              ],
-                                              "crossAxisAlignment": "start",
-                                              "mainAxisAlignment": "start",
-                                              "mainAxisSize": "min",
-                                              "spacing": 2
+                                          "children": [
+                                            {
+                                              "data": {
+                                                "color": "#000000",
+                                                "fontFamily": "Inter",
+                                                "fontSize": 16,
+                                                "fontWeight": 600,
+                                                "height": 1.2,
+                                                "text": "$item.produto",
+                                                "textAlign": "left"
+                                              },
+                                              "type": "text"
                                             },
-                                            "type": "column"
-                                          }
+                                            {
+                                              "data": {
+                                                "color": "#6F6F6F",
+                                                "fontFamily": "Inter",
+                                                "fontSize": 13,
+                                                "fontWeight": 400,
+                                                "height": 1.2,
+                                                "text": "#${index} · $item.status",
+                                                "textAlign": "left"
+                                              },
+                                              "type": "text"
+                                            }
+                                          ],
+                                          "crossAxisAlignment": "start",
+                                          "mainAxisAlignment": "start",
+                                          "mainAxisSize": "min",
+                                          "spacing": 2
                                         },
-                                        "type": "container"
+                                        "type": "column"
                                       },
                                       {
                                         "data": {

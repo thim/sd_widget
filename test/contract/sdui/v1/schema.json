@@ -211,6 +211,8 @@
       "properties": {
         "img": { "type": "string" },
         "url": { "type": "string", "minLength": 1, "description": "URL, ou campo dos dados ($user.foto)." },
+        "width": { "$ref": "#/$defs/length" },
+        "height": { "$ref": "#/$defs/length" },
         "item_data": { "$ref": "#/$defs/item_data" }
       },
       "anyOf": [{ "required": ["img"] }, { "required": ["url"] }],
