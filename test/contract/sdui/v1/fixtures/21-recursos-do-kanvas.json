@@ -1,0 +1,499 @@
+{
+  "data": {
+    "child": {
+      "data": {
+        "children": [
+          {
+            "data": {
+              "color": {
+                "token": "cor/texto"
+              },
+              "fontFamily": "Inter",
+              "fontSize": 24,
+              "fontWeight": 700,
+              "height": 1.2,
+              "text": "Catálogo",
+              "textAlign": "left"
+            },
+            "type": "text"
+          },
+          {
+            "data": {
+              "child": {
+                "data": {
+                  "alignment": "start",
+                  "children": [
+                    {
+                      "data": {
+                        "decoration": {
+                          "color": "#E8DAFF",
+                          "radius": 14
+                        },
+                        "height": 28,
+                        "width": 103
+                      },
+                      "type": "container"
+                    },
+                    {
+                      "data": {
+                        "decoration": {
+                          "color": "#E8DAFF",
+                          "radius": 14
+                        },
+                        "height": 28,
+                        "width": 89
+                      },
+                      "type": "container"
+                    },
+                    {
+                      "data": {
+                        "decoration": {
+                          "color": "#E8DAFF",
+                          "radius": 14
+                        },
+                        "height": 28,
+                        "width": 131
+                      },
+                      "type": "container"
+                    },
+                    {
+                      "data": {
+                        "decoration": {
+                          "color": "#E8DAFF",
+                          "radius": 14
+                        },
+                        "height": 28,
+                        "width": 124
+                      },
+                      "type": "container"
+                    }
+                  ],
+                  "crossAxisAlignment": "center",
+                  "direction": "horizontal",
+                  "runSpacing": 8,
+                  "spacing": 8
+                },
+                "type": "wrap"
+              },
+              "width": "infinity"
+            },
+            "type": "container"
+          },
+          {
+            "data": {
+              "child": {
+                "data": {
+                  "children": [
+                    {
+                      "data": {
+                        "children": [
+                          {
+                            "data": {
+                              "child": {
+                                "data": {
+                                  "action": {
+                                    "reference": "/detalhe",
+                                    "type": "push_named"
+                                  },
+                                  "child": {
+                                    "data": {
+                                      "child": {
+                                        "data": {
+                                          "children": [
+                                            {
+                                              "data": {
+                                                "child": {
+                                                  "data": {
+                                                    "children": [
+                                                      {
+                                                        "data": {
+                                                          "color": "#FFFFFF",
+                                                          "fontFamily": "Inter",
+                                                          "fontSize": 16,
+                                                          "fontWeight": 600,
+                                                          "height": 1.2,
+                                                          "text": "Produto 1",
+                                                          "textAlign": "left"
+                                                        },
+                                                        "type": "text"
+                                                      }
+                                                    ],
+                                                    "crossAxisAlignment": "start",
+                                                    "mainAxisAlignment": "end",
+                                                    "mainAxisSize": "max",
+                                                    "spacing": 4
+                                                  },
+                                                  "type": "column"
+                                                },
+                                                "height": "infinity",
+                                                "width": "infinity"
+                                              },
+                                              "type": "sized_box"
+                                            },
+                                            {
+                                              "data": {
+                                                "child": {
+                                                  "data": {
+                                                    "decoration": {
+                                                      "color": "#F1C21B",
+                                                      "shape": "circle"
+                                                    },
+                                                    "height": 24,
+                                                    "width": 24
+                                                  },
+                                                  "type": "container"
+                                                },
+                                                "height": 24,
+                                                "left": 106,
+                                                "top": -4,
+                                                "width": 24
+                                              },
+                                              "type": "positioned"
+                                            }
+                                          ],
+                                          "clip": false
+                                        },
+                                        "type": "stack"
+                                      },
+                                      "clip": true,
+                                      "decoration": {
+                                        "color": {
+                                          "token": "cor/primaria"
+                                        }
+                                      },
+                                      "height": 120,
+                                      "padding": [
+                                        12,
+                                        12,
+                                        12,
+                                        12
+                                      ]
+                                    },
+                                    "type": "container"
+                                  }
+                                },
+                                "type": "tap"
+                              }
+                            },
+                            "type": "expanded"
+                          },
+                          {
+                            "data": {
+                              "child": {
+                                "data": {
+                                  "action": {
+                                    "reference": "/detalhe",
+                                    "type": "push_named"
+                                  },
+                                  "child": {
+                                    "data": {
+                                      "child": {
+                                        "data": {
+                                          "children": [
+                                            {
+                                              "data": {
+                                                "child": {
+                                                  "data": {
+                                                    "children": [
+                                                      {
+                                                        "data": {
+                                                          "color": "#FFFFFF",
+                                                          "fontFamily": "Inter",
+                                                          "fontSize": 16,
+                                                          "fontWeight": 600,
+                                                          "height": 1.2,
+                                                          "text": "Produto 2",
+                                                          "textAlign": "left"
+                                                        },
+                                                        "type": "text"
+                                                      }
+                                                    ],
+                                                    "crossAxisAlignment": "start",
+                                                    "mainAxisAlignment": "end",
+                                                    "mainAxisSize": "max",
+                                                    "spacing": 4
+                                                  },
+                                                  "type": "column"
+                                                },
+                                                "height": "infinity",
+                                                "width": "infinity"
+                                              },
+                                              "type": "sized_box"
+                                            },
+                                            {
+                                              "data": {
+                                                "child": {
+                                                  "data": {
+                                                    "decoration": {
+                                                      "color": "#F1C21B",
+                                                      "shape": "circle"
+                                                    },
+                                                    "height": 24,
+                                                    "width": 24
+                                                  },
+                                                  "type": "container"
+                                                },
+                                                "height": 24,
+                                                "left": 106,
+                                                "top": -4,
+                                                "width": 24
+                                              },
+                                              "type": "positioned"
+                                            }
+                                          ],
+                                          "clip": false
+                                        },
+                                        "type": "stack"
+                                      },
+                                      "clip": true,
+                                      "decoration": {
+                                        "color": {
+                                          "token": "cor/primaria"
+                                        }
+                                      },
+                                      "height": 120,
+                                      "padding": [
+                                        12,
+                                        12,
+                                        12,
+                                        12
+                                      ]
+                                    },
+                                    "type": "container"
+                                  }
+                                },
+                                "type": "tap"
+                              }
+                            },
+                            "type": "expanded"
+                          }
+                        ],
+                        "crossAxisAlignment": "start",
+                        "spacing": 12
+                      },
+                      "type": "row"
+                    },
+                    {
+                      "data": {
+                        "children": [
+                          {
+                            "data": {
+                              "child": {
+                                "data": {
+                                  "action": {
+                                    "reference": "/detalhe",
+                                    "type": "push_named"
+                                  },
+                                  "child": {
+                                    "data": {
+                                      "child": {
+                                        "data": {
+                                          "children": [
+                                            {
+                                              "data": {
+                                                "child": {
+                                                  "data": {
+                                                    "children": [
+                                                      {
+                                                        "data": {
+                                                          "color": "#FFFFFF",
+                                                          "fontFamily": "Inter",
+                                                          "fontSize": 16,
+                                                          "fontWeight": 600,
+                                                          "height": 1.2,
+                                                          "text": "Produto 3",
+                                                          "textAlign": "left"
+                                                        },
+                                                        "type": "text"
+                                                      }
+                                                    ],
+                                                    "crossAxisAlignment": "start",
+                                                    "mainAxisAlignment": "end",
+                                                    "mainAxisSize": "max",
+                                                    "spacing": 4
+                                                  },
+                                                  "type": "column"
+                                                },
+                                                "height": "infinity",
+                                                "width": "infinity"
+                                              },
+                                              "type": "sized_box"
+                                            },
+                                            {
+                                              "data": {
+                                                "child": {
+                                                  "data": {
+                                                    "decoration": {
+                                                      "color": "#F1C21B",
+                                                      "shape": "circle"
+                                                    },
+                                                    "height": 24,
+                                                    "width": 24
+                                                  },
+                                                  "type": "container"
+                                                },
+                                                "height": 24,
+                                                "left": 106,
+                                                "top": -4,
+                                                "width": 24
+                                              },
+                                              "type": "positioned"
+                                            }
+                                          ],
+                                          "clip": false
+                                        },
+                                        "type": "stack"
+                                      },
+                                      "clip": true,
+                                      "decoration": {
+                                        "color": {
+                                          "token": "cor/primaria"
+                                        }
+                                      },
+                                      "height": 120,
+                                      "padding": [
+                                        12,
+                                        12,
+                                        12,
+                                        12
+                                      ]
+                                    },
+                                    "type": "container"
+                                  }
+                                },
+                                "type": "tap"
+                              }
+                            },
+                            "type": "expanded"
+                          },
+                          {
+                            "data": {
+                              "child": {
+                                "data": {},
+                                "type": "sized_box"
+                              }
+                            },
+                            "type": "expanded"
+                          }
+                        ],
+                        "crossAxisAlignment": "start",
+                        "spacing": 12
+                      },
+                      "type": "row"
+                    }
+                  ],
+                  "crossAxisAlignment": "stretch",
+                  "mainAxisSize": "min",
+                  "spacing": 12
+                },
+                "type": "column"
+              },
+              "width": "infinity"
+            },
+            "type": "container"
+          },
+          {
+            "data": {
+              "action": {
+                "reference": "https://example.com",
+                "type": "open_url"
+              },
+              "child": {
+                "data": {
+                  "child": {
+                    "data": {
+                      "child": {
+                        "data": {
+                          "children": [
+                            {
+                              "data": {
+                                "color": {
+                                  "token": "cor/primaria"
+                                },
+                                "fontFamily": "Inter",
+                                "fontSize": 14,
+                                "fontWeight": 500,
+                                "height": 1.2,
+                                "text": "Ver no site",
+                                "textAlign": "left"
+                              },
+                              "type": "text"
+                            }
+                          ],
+                          "crossAxisAlignment": "center",
+                          "mainAxisAlignment": "center",
+                          "mainAxisSize": "min"
+                        },
+                        "type": "row"
+                      },
+                      "decoration": {
+                        "borderColor": {
+                          "token": "cor/primaria"
+                        },
+                        "width": 1
+                      },
+                      "height": 44,
+                      "padding": [
+                        12,
+                        12,
+                        12,
+                        12
+                      ]
+                    },
+                    "type": "container"
+                  },
+                  "minWidth": 160
+                },
+                "type": "container"
+              }
+            },
+            "type": "tap"
+          }
+        ],
+        "crossAxisAlignment": "start",
+        "mainAxisAlignment": "start",
+        "mainAxisSize": "max",
+        "spacing": 16
+      },
+      "type": "column"
+    },
+    "clip": true,
+    "decoration": {
+      "color": {
+        "token": "cor/fundo"
+      }
+    },
+    "height": "infinity",
+    "padding": [
+      24,
+      24,
+      24,
+      24
+    ],
+    "width": "infinity"
+  },
+  "meta": {
+    "file": "demo",
+    "frame": "0b0b0b0b-0b0b-4b0b-8b0b-0b0b0b0b0b0b",
+    "name": "Catálogo",
+    "route": "/catalogo",
+    "source": "kanvas"
+  },
+  "sdui": 1,
+  "theme": {
+    "default": "claro",
+    "modes": {
+      "claro": {
+        "cor/fundo": "#FFFFFF",
+        "cor/primaria": "#8A3FFC",
+        "cor/texto": "#161616"
+      },
+      "escuro": {
+        "cor/fundo": "#161616",
+        "cor/primaria": "#BE95FF",
+        "cor/texto": "#F4F4F4"
+      }
+    }
+  },
+  "type": "container"
+}

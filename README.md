@@ -180,6 +180,7 @@ SD Widget comes with a comprehensive set of pre-built widgets:
 | `SDOpacity` | Opacity around a child | `opacity` |
 | `SDRotate` | Rotation in degrees, clockwise | `rotate` |
 | `SDTap` | Makes any node tappable (fires an action) | `tap` |
+| `SDWrap` | Children that wrap to new lines | `wrap` |
 | **Scrolling** | | |
 | `SDScroll` | Scrollable content | `scroll` |
 
@@ -281,6 +282,22 @@ Também do contrato v1:
 - `column`/`row`: `spacing`. `expanded`: `flex`. `sized_box`: `child`.
 - `container`: `clip`. `decoration`: `shape: circle`, `radius` por canto `[te, td, bd, be]`.
 - **Mudança:** `decoration` só desenha borda quando há `borderColor` ou `width` (antes era sempre preta de 1 px).
+
+## 🎨 Tema e modos (claro/escuro)
+
+Telas exportadas pelo kanvas podem trazer `theme` na raiz e cores como `{"token": "cor/primaria"}`.
+O app escolhe o modo; sem escolha vale o `default` da tela:
+
+```dart
+SDWidget.fromJson(json, viewRegistry: registry, themeMode: 'escuro');
+SDLayoutView(repository: layouts, layoutKey: 'home', registry: registry,
+    themeMode: Theme.of(context).brightness == Brightness.dark ? 'escuro' : 'claro');
+```
+
+`registry.themeMode` define um padrão para todas as telas e `themeModes(doc)` lista os modos de um documento.
+Trocar o `themeMode` de um `SDLayoutView` reprocessa o layout em cache, sem ir à rede.
+
+`container` também aceita `minWidth`/`maxWidth`/`minHeight`/`maxHeight`.
 
 ## 💾 Cache de layout
 

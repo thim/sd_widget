@@ -15,6 +15,7 @@
       "properties": {
         "sdui": { "const": 1, "description": "Versão do contrato." },
         "meta": { "$ref": "#/$defs/meta" },
+        "theme": { "$ref": "#/$defs/theme" },
         "type": true,
         "data": true
       },
@@ -28,8 +29,26 @@
         "file": { "type": "string", "description": "Id do arquivo no kanvas." },
         "frame": { "type": "string", "description": "Id do frame exportado." },
         "name": { "type": "string" },
+        "route": { "type": "string", "pattern": "^/", "description": "Rota da tela (push_named de outras telas aponta para ela)." },
         "exportedAt": { "type": "string", "format": "date-time" },
         "warnings": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "theme": {
+      "description": "Valores dos tokens de cor por modo (claro/escuro, marcas). Cores {\"token\": nome} são resolvidas com o modo escolhido pelo app, ou default.",
+      "type": "object",
+      "required": ["default", "modes"],
+      "properties": {
+        "default": { "type": "string" },
+        "modes": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": { "$ref": "#/$defs/color_hex" }
+          }
+        }
       },
       "additionalProperties": false
     },
@@ -46,7 +65,7 @@
           "enum": [
             "text", "button", "svg", "padding", "column", "row", "scroll", "listview",
             "sized_box", "container", "expanded", "tile", "list_tile", "list_builder",
-            "stack", "positioned", "image", "opacity", "rotate", "tap"
+            "stack", "positioned", "image", "opacity", "rotate", "tap", "wrap"
           ]
         },
         "data": { "type": "object" }
@@ -71,11 +90,24 @@
         { "if": { "properties": { "type": { "const": "image" } } }, "then": { "properties": { "data": { "$ref": "#/$defs/image" } } } },
         { "if": { "properties": { "type": { "const": "opacity" } } }, "then": { "properties": { "data": { "$ref": "#/$defs/opacity" } } } },
         { "if": { "properties": { "type": { "const": "rotate" } } }, "then": { "properties": { "data": { "$ref": "#/$defs/rotate" } } } },
-        { "if": { "properties": { "type": { "const": "tap" } } }, "then": { "properties": { "data": { "$ref": "#/$defs/tap" } } } }
+        { "if": { "properties": { "type": { "const": "tap" } } }, "then": { "properties": { "data": { "$ref": "#/$defs/tap" } } } },
+        { "if": { "properties": { "type": { "const": "wrap" } } }, "then": { "properties": { "data": { "$ref": "#/$defs/wrap" } } } }
       ]
     },
 
     "color": {
+      "description": "Cor em hex, ou {\"token\": nome} de uma variável do tema da tela.",
+      "anyOf": [
+        { "$ref": "#/$defs/color_hex" },
+        {
+          "type": "object",
+          "required": ["token"],
+          "properties": { "token": { "type": "string", "minLength": 1 } },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "color_hex": {
       "description": "Hex sRGB: #RGB, #RRGGBB ou #AARRGGBB (alfa PRIMEIRO, como no Flutter — não é o #RRGGBBAA do CSS).",
       "type": "string",
       "pattern": "^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
@@ -267,6 +299,10 @@
         "decoration": { "$ref": "#/$defs/decoration" },
         "alignment": { "$ref": "#/$defs/alignment" },
         "clip": { "type": "boolean", "description": "Recorta o filho na forma da decoração (frame com 'recortar conteúdo')." },
+        "minWidth": { "type": "number", "minimum": 0 },
+        "maxWidth": { "type": "number", "minimum": 0 },
+        "minHeight": { "type": "number", "minimum": 0 },
+        "maxHeight": { "type": "number", "minimum": 0 },
         "child": { "$ref": "#/$defs/node" },
         "item_data": { "$ref": "#/$defs/item_data" }
       },
@@ -318,6 +354,20 @@
       "additionalProperties": false
     },
 
+    "wrap": {
+      "description": "Filhos em linha (ou coluna) que quebram quando não cabem: auto-layout com 'quebrar linha'.",
+      "type": "object",
+      "properties": {
+        "children": { "$ref": "#/$defs/children" },
+        "direction": { "enum": ["horizontal", "vertical"] },
+        "spacing": { "type": "number", "minimum": 0, "description": "Entre itens da mesma linha." },
+        "runSpacing": { "type": "number", "minimum": 0, "description": "Entre linhas." },
+        "alignment": { "enum": ["start", "center", "end", "spaceBetween", "spaceAround", "spaceEvenly"] },
+        "crossAxisAlignment": { "enum": ["start", "center", "end"] },
+        "item_data": { "$ref": "#/$defs/item_data" }
+      },
+      "additionalProperties": false
+    },
     "stack": {
       "description": "Frame sem auto-layout: filhos posicionados livremente (use positioned).",
       "type": "object",

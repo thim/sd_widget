@@ -1,3 +1,4 @@
+import 'package:sd_widget/src/core/sd_theme.dart';
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
@@ -51,6 +52,10 @@ class JsonViewData {
   /// [jsonString] - The JSON string to parse and load
   /// [clearExisting] - Whether to clear existing views before loading (defaults to true)
   /// Returns the number of views loaded
+  /// Modo do tema usado por [loadJson] (claro, escuro…); sem ele vale o
+  /// `themeMode` do registry e, por fim, o padrão do tema da tela.
+  String? themeMode;
+
   void loadJson(String jsonString, {bool clearExisting = true}) {
     if (jsonString.isEmpty) return;
 
@@ -59,7 +64,7 @@ class JsonViewData {
     }
 
     try {
-      final decoded = json.decode(jsonString);
+      final decoded = resolveTheme(json.decode(jsonString), mode: themeMode ?? _registry.themeMode);
 
       if (decoded is Iterable) {
         fromList(decoded);

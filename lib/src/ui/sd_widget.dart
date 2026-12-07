@@ -31,12 +31,14 @@ class SDWidget extends StatelessWidget {
   /// [viewRegistry] is required and contains the widget builders.
   /// [data] is optional additional data that can be referenced in the JSON.
   ///
+  /// [themeMode] escolhe o modo do tema da tela (ex.: "escuro").
   SDWidget.fromJson(
     String fromJson, {
     required JsonViewRegistry viewRegistry,
     JsonMap data = const {},
+    String? themeMode,
     super.key,
-  }) : _viewData = _createViewDataFromJson(fromJson, viewRegistry, data);
+  }) : _viewData = _createViewDataFromJson(fromJson, viewRegistry, data, themeMode);
 
   /// Creates a widget from a list of maps.
   ///
@@ -83,11 +85,14 @@ class SDWidget extends StatelessWidget {
   static JsonViewDataBuilder _createViewDataFromJson(
     String fromJson,
     JsonViewRegistry viewRegistry,
-    JsonMap data,
-  ) {
+    JsonMap data, [
+    String? themeMode,
+  ]) {
     viewRegistry.addData(data);
     final viewData = JsonViewDataBuilder(viewRegistry);
-    viewData.loadJson(fromJson);
+    viewData
+      ..themeMode = themeMode
+      ..loadJson(fromJson);
     return viewData;
   }
 

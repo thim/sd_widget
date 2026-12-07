@@ -135,6 +135,38 @@
         "svg",
         "text"
       ]
+    },
+    {
+      "file": "21-recursos-do-kanvas.json",
+      "requires": [],
+      "status": "current",
+      "title": "Catálogo: tokens com modos, grid, quebra de linha, absoluto, limites e interações (gerada por export_demo)",
+      "types": [
+        "column",
+        "container",
+        "expanded",
+        "positioned",
+        "row",
+        "sized_box",
+        "stack",
+        "tap",
+        "text",
+        "wrap"
+      ]
+    },
+    {
+      "file": "22-detalhe-com-restricoes.json",
+      "requires": [],
+      "status": "current",
+      "title": "Detalhe: restrições (centro, esticar, fim) e ações voltar/evento (gerada por export_demo)",
+      "types": [
+        "container",
+        "positioned",
+        "sized_box",
+        "stack",
+        "tap",
+        "text"
+      ]
     }
   ],
   "version": 1
