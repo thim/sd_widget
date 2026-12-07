@@ -41,9 +41,13 @@ class JsonViewData {
   void loadZip(
     String jsonString,
   ) {
-    final List<int> original = utf8.encode(jsonString);
-    final List<int> decompress = gzip.decode(original);
-    final String decoded = utf8.decode(decompress);
+    final String decoded;
+    try {
+      decoded = utf8.decode(gzip.decode(utf8.encode(jsonString)));
+    } catch (e, s) {
+      log('Error decompressing data', error: e, stackTrace: s, name: 'VIEW_DATA');
+      return;
+    }
     loadJson(decoded);
   }
 
@@ -99,8 +103,10 @@ class JsonViewData {
   /// Returns true if the widget was successfully created and added
   void fromMap(Map<String, dynamic> map, {Map<String, dynamic> itemData = const {}}) {
     final (type, data) = _registry.processor(map);
-    data['item_data'] = itemData;
-    final builder = _registry.getUIBuilder(type, data);
+    // Cópia rasa: não altera o JSON de quem chamou (que pode ser um mapa
+    // tipado, ou o mesmo modelo reaproveitado em cada item de um `repeat`).
+    final args = <String, dynamic>{...data, 'item_data': itemData};
+    final builder = _registry.getUIBuilder(type, args);
 
     if (builder == null) return;
     _viewList.add(builder);
@@ -114,8 +120,7 @@ class JsonViewData {
     Map<String, dynamic> builderMap,
   ) {
     final (type, data) = _registry.processor(builderMap);
-    data['item_data'] = builderMap['item_data'];
-    return _registry.getUIBuilder(type, data);
+    return _registry.getUIBuilder(type, <String, dynamic>{...data, 'item_data': builderMap['item_data']});
   }
 
   /// Sets the action callback for handling widget actions.

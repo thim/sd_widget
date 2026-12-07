@@ -3,17 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:sd_widget/src/core/sd_registry.dart';
 import 'package:sd_widget/src/ui/sd_data_builder.dart';
 import 'package:sd_widget/src/ui/widgets/decoder.dart';
+import 'package:sd_widget/src/ui/widgets/sd_common.dart';
 
 class SDScroll implements BaseJsonWidget {
   final Map args;
   final JsonViewDataBuilder data;
 
-  SDScroll(this.args, JsonViewRegistry registry) : data = JsonViewDataBuilder(registry) {
-    final children = args['children'];
-    if (children is Iterable) {
-      data.fromList(children);
-    }
-  }
+  SDScroll(this.args, JsonViewRegistry registry) : data = childrenOf(args, registry);
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +17,6 @@ class SDScroll implements BaseJsonWidget {
 
     return SingleChildScrollView(
         padding: decodeEdgeInsetsGeometry(args["padding"]),
-        controller: ScrollController(),
         scrollDirection: axis,
         child: axis == Axis.horizontal
             ? Row(

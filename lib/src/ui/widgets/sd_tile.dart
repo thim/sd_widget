@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'dart:developer';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -22,7 +24,14 @@ class SDTile implements BaseJsonWidget {
   @override
   Widget build(BuildContext context) {
     final image = args['img'];
-    final svg = base64Decode(image.replaceAll(_base64Image, ""));
+    Uint8List? svg;
+    if (image is String) {
+      try {
+        svg = base64Decode(image.replaceAll(_base64Image, ""));
+      } on FormatException catch (e, s) {
+        log('Invalid tile image', error: e, stackTrace: s, name: 'SD_TILE');
+      }
+    }
 
     return Container(
       height: parseDouble(args['height'], 100.0),
@@ -39,7 +48,7 @@ class SDTile implements BaseJsonWidget {
           right: 18.0,
           bottom: 16.0,
         ),
-        leading: SvgPicture.memory(svg, fit: BoxFit.contain, height: 72.0),
+        leading: svg == null ? null : SvgPicture.memory(svg, fit: BoxFit.contain, height: 72.0),
         title: Text(
           resolveText(args["title"], args, registry),
           overflow: TextOverflow.ellipsis,
