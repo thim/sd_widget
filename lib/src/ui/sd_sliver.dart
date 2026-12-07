@@ -47,6 +47,13 @@ class SDSliverDelegate extends SliverChildDelegate {
     if (identical(_widgetData, oldDelegate._widgetData)) {
       return false;
     }
-    return _widgetData.length != oldDelegate._widgetData.length || _widgetData.builders != oldDelegate._widgetData.builders;
+    // `builders` devolve uma lista nova a cada chamada: comparar a referência
+    // reconstruía sempre. Compara os itens.
+    final a = _widgetData.builders, b = oldDelegate._widgetData.builders;
+    if (a.length != b.length) return true;
+    for (var i = 0; i < a.length; i++) {
+      if (!identical(a[i], b[i])) return true;
+    }
+    return false;
   }
 }

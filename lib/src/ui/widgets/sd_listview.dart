@@ -3,19 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:sd_widget/src/core/sd_registry.dart';
 import 'package:sd_widget/src/ui/sd_data_builder.dart';
 import 'package:sd_widget/src/ui/widgets/decoder.dart';
+import 'package:sd_widget/src/ui/widgets/sd_common.dart';
 import 'package:sd_widget/src/ui/widgets/parser.dart';
 
 class SDListView implements BaseJsonWidget {
   final Map args;
   final JsonViewDataBuilder data;
 
-  SDListView(this.args, JsonViewRegistry registry) : data = JsonViewDataBuilder(registry) {
-    final children = args['children'];
-
-    if (children is Iterable) {
-      data.fromList(children);
-    }
-  }
+  SDListView(this.args, JsonViewRegistry registry) : data = childrenOf(args, registry);
 
   @override
   Widget build(BuildContext context) {
