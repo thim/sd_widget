@@ -24,6 +24,13 @@ class JsonViewRegistry {
   /// Callback function for handling widget actions
   ActionCallback? actionCallback;
 
+  /// Dados da tela para os campos `$caminho` (objeto ou lista). Sem ele, vale
+  /// o mapa de [addData].
+  Object? dataRoot;
+
+  /// Raiz usada para resolver campos.
+  dynamic get dataScopeRoot => dataRoot ?? _data;
+
   /// Modo do tema usado ao carregar telas com `theme` (ex.: "escuro").
   /// `null` = o padrão de cada tela.
   String? themeMode;

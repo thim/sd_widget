@@ -35,27 +35,61 @@ void _walk(dynamic node, void Function(String type, Map data) visit) {
   }
 }
 
-/// Textos que precisam aparecer na tela (placeholders "$campo" ficam de fora).
+/// Dados de exemplo da tela (`meta.sample`), se houver.
+dynamic _sample(dynamic doc) => doc is Map && doc['meta'] is Map ? doc['meta']['sample'] : null;
+
+/// Textos que precisam aparecer na tela, já com os campos preenchidos pelos
+/// dados de exemplo (`meta.sample`) — inclusive em cada item de `repeat`.
 List<String> _expectedTexts(dynamic doc) {
+  final sample = _sample(doc);
   final out = <String>[];
-  void add(dynamic v) {
-    if (v is String && v.isNotEmpty && !v.startsWith(r'$')) out.add(v);
+  void add(dynamic v, Map? items) {
+    if (v is! String || v.isEmpty) return;
+    if (items != null && items.containsKey(v)) return; // formato antigo de list_builder
+    if (v.startsWith(r'$') && !hasFields(v)) return;
+    final text = hasFields(v) ? fillTemplate(v, SDScope(sample, items)) : v;
+    if (text.isNotEmpty) out.add(text);
   }
 
-  _walk(doc, (type, data) {
+  void visit(dynamic node, Map? items) {
+    if (node is List) {
+      for (final n in node) {
+        visit(n, items);
+      }
+      return;
+    }
+    if (node is! Map || node['type'] is! String) return;
+    final type = node['type'] as String;
+    final data = (node['data'] as Map?) ?? const {};
     switch (type) {
       case 'text':
       case 'button':
-        add(data['text']);
+        add(data['text'], items);
       case 'list_tile':
-        add(data['title']);
-        add(data['subtitle']);
-        add(data['trailing']);
+        add(data['title'], items);
+        add(data['subtitle'], items);
+        add(data['trailing'], items);
       case 'tile':
-        add(data['title']);
-        add(data['subtitle']);
+        add(data['title'], items);
+        add(data['subtitle'], items);
+      case 'repeat':
+        final (_, list) = SDScope(sample, items).lookup('${data['source'] ?? '.'}');
+        if (list is List) {
+          for (var i = 0; i < list.length; i++) {
+            visit(data['item'], {...?items, 'item': list[i], 'index': i});
+          }
+        }
+        return;
     }
-  });
+    for (final e in data.entries) {
+      if (e.key == 'action') continue;
+      final v = e.value;
+      if (v is Map && v['type'] is String) visit(v, items);
+      if (v is List) visit(v, items);
+    }
+  }
+
+  visit(doc, null);
   return out;
 }
 
@@ -81,6 +115,8 @@ void main() {
       final source = File('$_dir/$file').readAsStringSync();
       final doc = jsonDecode(source);
       final registry = defaultWidget();
+      // Dados de exemplo exportados pelo kanvas fazem o papel dos dados do app.
+      registry.dataRoot = _sample(doc);
 
       // Todo tipo usado tem builder registrado.
       final types = <String>{};

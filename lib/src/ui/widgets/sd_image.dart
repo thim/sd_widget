@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:sd_widget/src/core/sd_registry.dart';
+import 'package:sd_widget/src/core/sd_template.dart';
 import 'package:sd_widget/src/ui/sd_data_builder.dart';
 import 'package:sd_widget/src/ui/widgets/parser.dart';
 
@@ -8,8 +10,9 @@ const Color _placeholder = Color(0xFFE0E0E0);
 /// Imagem raster por URL.
 class SDImage implements BaseJsonWidget {
   final Map args;
+  final JsonViewRegistry? registry;
 
-  SDImage(this.args);
+  SDImage(this.args, [this.registry]);
 
   @override
   Widget build(BuildContext context) {
@@ -20,8 +23,15 @@ class SDImage implements BaseJsonWidget {
     Widget fallback(BuildContext context, Object error, StackTrace? stack) =>
         Container(width: w, height: h, color: _placeholder);
 
+    final itemData = args['item_data'];
+    var url = '${args['url']}';
+    if (url.contains('\$')) {
+      url = fillTemplate(url, SDScope(registry?.dataScopeRoot, itemData is Map ? itemData : null));
+    }
+    if (url.trim().isEmpty) return Container(width: w, height: h, color: _placeholder);
+
     Widget image = Image.network(
-      '${args['url']}',
+      url,
       width: w,
       height: h,
       fit: decodeBoxFit(args['fit']) ?? BoxFit.cover,

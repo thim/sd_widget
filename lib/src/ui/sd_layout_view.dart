@@ -27,6 +27,10 @@ class SDLayoutView extends StatefulWidget {
   /// Modo do tema da tela (ex.: "escuro"). Trocar reprocessa o layout em cache.
   final String? themeMode;
 
+  /// Dados da tela (objeto ou lista) para os campos `$caminho`. Trocar os dados
+  /// só redesenha: o layout não é reprocessado nem baixado de novo.
+  final Object? data;
+
   const SDLayoutView({
     super.key,
     required this.repository,
@@ -36,6 +40,7 @@ class SDLayoutView extends StatefulWidget {
     this.errorBuilder,
     this.onLayout,
     this.themeMode,
+    this.data,
   });
 
   @override
@@ -114,6 +119,7 @@ class _SDLayoutViewState extends State<SDLayoutView> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.data != null) widget.registry.dataRoot = widget.data;
     final b = _builder;
     if (b != null) return b.build(context);
     final e = _error;

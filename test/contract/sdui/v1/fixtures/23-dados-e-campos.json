@@ -1,0 +1,218 @@
+{
+  "data": {
+    "child": {
+      "data": {
+        "children": [
+          {
+            "data": {
+              "child": {
+                "data": {
+                  "children": [
+                    {
+                      "data": {
+                        "fit": "cover",
+                        "height": 48,
+                        "semanticLabel": "Avatar",
+                        "url": "$user.avatar",
+                        "width": 48
+                      },
+                      "type": "image"
+                    },
+                    {
+                      "data": {
+                        "color": "#000000",
+                        "fontFamily": "Inter",
+                        "fontSize": 22,
+                        "fontWeight": 700,
+                        "height": 1.2,
+                        "text": "Olá, $user.name!",
+                        "textAlign": "left"
+                      },
+                      "type": "text"
+                    }
+                  ],
+                  "crossAxisAlignment": "center",
+                  "mainAxisAlignment": "start",
+                  "mainAxisSize": "max",
+                  "spacing": 12
+                },
+                "type": "row"
+              }
+            },
+            "type": "container"
+          },
+          {
+            "data": {
+              "child": {
+                "data": {
+                  "children": [
+                    {
+                      "data": {
+                        "crossAxisAlignment": "stretch",
+                        "direction": "vertical",
+                        "item": {
+                          "data": {
+                            "child": {
+                              "data": {
+                                "children": [
+                                  {
+                                    "data": {
+                                      "child": {
+                                        "data": {
+                                          "children": [
+                                            {
+                                              "data": {
+                                                "color": "#000000",
+                                                "fontFamily": "Inter",
+                                                "fontSize": 16,
+                                                "fontWeight": 600,
+                                                "height": 1.2,
+                                                "text": "$item.produto",
+                                                "textAlign": "left"
+                                              },
+                                              "type": "text"
+                                            },
+                                            {
+                                              "data": {
+                                                "color": "#6F6F6F",
+                                                "fontFamily": "Inter",
+                                                "fontSize": 13,
+                                                "fontWeight": 400,
+                                                "height": 1.2,
+                                                "text": "#${index} · $item.status",
+                                                "textAlign": "left"
+                                              },
+                                              "type": "text"
+                                            }
+                                          ],
+                                          "crossAxisAlignment": "start",
+                                          "mainAxisAlignment": "start",
+                                          "mainAxisSize": "min",
+                                          "spacing": 2
+                                        },
+                                        "type": "column"
+                                      }
+                                    },
+                                    "type": "container"
+                                  },
+                                  {
+                                    "data": {
+                                      "color": "#000000",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 16,
+                                      "fontWeight": 700,
+                                      "height": 1.2,
+                                      "text": "R$$ $item.total",
+                                      "textAlign": "left"
+                                    },
+                                    "type": "text"
+                                  }
+                                ],
+                                "crossAxisAlignment": "center",
+                                "mainAxisAlignment": "spaceBetween",
+                                "mainAxisSize": "max",
+                                "spacing": 8
+                              },
+                              "type": "row"
+                            },
+                            "decoration": {
+                              "color": "#F4F4F4"
+                            },
+                            "height": 64,
+                            "padding": [
+                              12,
+                              12,
+                              12,
+                              12
+                            ]
+                          },
+                          "type": "container"
+                        },
+                        "source": "pedidos",
+                        "spacing": 8
+                      },
+                      "type": "repeat"
+                    }
+                  ],
+                  "crossAxisAlignment": "stretch",
+                  "mainAxisAlignment": "start",
+                  "mainAxisSize": "min",
+                  "spacing": 8
+                },
+                "type": "column"
+              }
+            },
+            "type": "container"
+          },
+          {
+            "data": {
+              "child": {
+                "data": {
+                  "color": "#6F6F6F",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": 400,
+                  "height": 1.2,
+                  "text": "Último pedido: ${pedidos.0.produto}",
+                  "textAlign": "left"
+                },
+                "type": "text"
+              },
+              "height": 16
+            },
+            "type": "sized_box"
+          }
+        ],
+        "crossAxisAlignment": "stretch",
+        "mainAxisAlignment": "start",
+        "mainAxisSize": "max",
+        "spacing": 16
+      },
+      "type": "column"
+    },
+    "clip": true,
+    "decoration": {
+      "color": "#FFFFFF"
+    },
+    "height": "infinity",
+    "padding": [
+      24,
+      24,
+      24,
+      24
+    ],
+    "width": "infinity"
+  },
+  "meta": {
+    "file": "demo",
+    "frame": "0b0b0b0b-0b0b-4b0b-8b0b-0b0b0b0b0b0b",
+    "name": "Pedidos",
+    "route": "/pedidos",
+    "sample": {
+      "pedidos": [
+        {
+          "produto": "Fone sem fio",
+          "status": "Entregue",
+          "total": 249.9
+        },
+        {
+          "produto": "Capa de celular",
+          "status": "A caminho",
+          "total": 39
+        },
+        {
+          "produto": "Carregador",
+          "status": "Preparando",
+          "total": 89.5
+        }
+      ],
+      "user": {
+        "avatar": "https://picsum.photos/seed/ana/96",
+        "name": "Ana"
+      }
+    },
+    "source": "kanvas"
+  },
+  "sdui": 1,
+  "type": "container"
+}

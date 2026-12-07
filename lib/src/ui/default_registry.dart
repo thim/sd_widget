@@ -33,7 +33,7 @@ JsonViewRegistry defaultWidget({JsonProcessor? processor}) {
 /// Registers basic UI widgets to the widget builders map.
 void _registerWidgets(Map<String, RegistryBuilder> builders, JsonViewRegistry registry) {
   builders.addAll({
-    'text': (Map args) => SDText(args),
+    'text': (Map args) => SDText(args, registry),
     'button': (Map args) => SDButton(args, registry.actionCallback),
     'svg': (Map args) => SDSVG(args),
     'padding': (Map args) => SDPadding(args, registry),
@@ -49,10 +49,11 @@ void _registerWidgets(Map<String, RegistryBuilder> builders, JsonViewRegistry re
     'list_builder': (Map args) => SDListBuilder(args, registry.listDataBuilder, registry),
     'stack': (Map args) => SDStack(args, registry),
     'positioned': (Map args) => SDPositioned(args, registry),
-    'image': (Map args) => SDImage(args),
+    'image': (Map args) => SDImage(args, registry),
     'opacity': (Map args) => SDOpacity(args, registry),
     'rotate': (Map args) => SDRotate(args, registry),
     'tap': (Map args) => SDTap(args, registry),
     'wrap': (Map args) => SDWrap(args, registry),
+    'repeat': (Map args) => SDRepeat(args, registry),
   });
 }
